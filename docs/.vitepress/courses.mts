@@ -258,6 +258,10 @@ export const courses: CourseEntry[] = [
         text: 'Ch13 凯恩斯模型的总需求与总供给（The Keynesian Model of AD-AS）',
         file: 'ch13-keynesian-model-ad-as',
       },
+      {
+        text: 'Ch14 宏观经济政策（Macroeconomic Policy）',
+        file: 'ch14-macroeconomic-policy',
+      },
     ],
   },
   {

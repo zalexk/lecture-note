@@ -22,7 +22,8 @@
 | [Ch10 短期经济波动](/ECO2021-Principles-of-Macroeconomics/ch10-short-term-economic-fluctuations) | Short-term Economic Fluctuations | Chapter 10（共 48 页） |
 | [Ch11 支出、产出与财政政策](/ECO2021-Principles-of-Macroeconomics/ch11-spending-output-and-fiscal-policy) | Spending, Output, and Fiscal Policy | Chapter 11（共 60 页）+ 课堂手写批注 8 页 |
 | [Ch12 货币政策与美联储](/ECO2021-Principles-of-Macroeconomics/ch12-monetary-policy-and-the-federal-reserve) | Monetary Policy and the Federal Reserve | Chapter 12（共 52 页）+ 课堂手写批注 11 页 |
-| [Ch13 凯恩斯模型的总需求与总供给](/ECO2021-Principles-of-Macroeconomics/ch13-keynesian-model-ad-as) | The Keynesian Model of AD-AS | Chapter 13（共 57 页） |
+| [Ch13 凯恩斯模型的总需求与总供给](/ECO2021-Principles-of-Macroeconomics/ch13-keynesian-model-ad-as) | The Keynesian Model of AD-AS | Chapter 13（共 57 页）+ 课堂手写批注 24 页 |
+| [Ch14 宏观经济政策](/ECO2021-Principles-of-Macroeconomics/ch14-macroeconomic-policy) | Macroeconomic Policy | Chapter 14（共 37 页）+ 课堂手写批注 5 页 |
 
 ::: tip 阅读顺序建议
 每篇笔记开头都有一节「本讲地图」，用一张表标出各小节与课件页码的对应关系。迷路时回到那张表最快。
