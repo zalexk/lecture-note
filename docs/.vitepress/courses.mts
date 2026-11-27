@@ -265,6 +265,82 @@ export const courses: CourseEntry[] = [
     ],
   },
   {
+    code: 'GFN1000',
+    name: 'In Dialogue with Nature',
+    dir: 'GFN1000-In-Dialogue-with-Nature',
+    summary: '与自然对话 —— 科学史与科学哲学通识：从柏拉图、亚里士多德与欧几里得，到牛顿、达尔文、沃森、卡森、庞加莱与卡德尔，循「什么是真实 / 科学为何独特 / 生命的法则与密码 / 科学家的心灵 / 心智是什么」逐周追问。',
+    notes: [
+      {
+        text: 'Tutorial 0 课程导论（Introduction）',
+        file: 't0-introduction',
+      },
+      {
+        text: 'Tutorial 1 什么是真实？（What is Real?）',
+        file: 't1-what-is-real',
+      },
+      {
+        text: 'Lecture 2 亚里士多德（Aristotle）',
+        file: 'l2-aristotle',
+      },
+      {
+        text: 'Tutorial 3 现代科学为何独特？（What Makes Modern Science Unique?）',
+        file: 't3-what-makes-modern-science-unique',
+      },
+      {
+        text: 'Lecture 3 欧几里得（Euclid）',
+        file: 'l3-euclid',
+      },
+      {
+        text: 'Tutorial 4 什么是科学理解？（What is Scientific Understanding?）',
+        file: 't4-scientific-understanding',
+      },
+      {
+        text: 'Lecture 4 牛顿（Newton）',
+        file: 'l4-newton',
+      },
+      {
+        text: 'Tutorial 5 生命的法则是什么？（What are the Laws of Life?）',
+        file: 't5-laws-of-life',
+      },
+      {
+        text: 'Lecture 5 达尔文（Darwin）',
+        file: 'l5-darwin',
+      },
+      {
+        text: 'Tutorial 6 生命的密码是什么？（What is the Code of Life?）',
+        file: 't6-code-of-life',
+      },
+      {
+        text: 'Lecture 6 沃森（Watson）',
+        file: 'l6-watson',
+      },
+      {
+        text: 'Tutorial 7 操纵生命带来什么后果？（What Impact Does the Manipulation of Life Bring?）',
+        file: 't7-manipulation-of-life',
+      },
+      {
+        text: 'Lecture 7 卡森（Carson）',
+        file: 'l7-carson',
+      },
+      {
+        text: 'Tutorial 8 什么引导科学家的心灵？（What Guides the Scientist\'s Mind?）',
+        file: 't8-scientists-mind',
+      },
+      {
+        text: 'Lecture 8 庞加莱（Poincaré）',
+        file: 'l8-poincare',
+      },
+      {
+        text: 'Lecture 9 卡德尔（Kandel）',
+        file: 'l9-kandel',
+      },
+      {
+        text: 'Tutorial 9 什么是人类心智？（What is the Human Mind?）',
+        file: 't9-kandel',
+      },
+    ],
+  },
+  {
     code: 'STA2002',
     name: 'Probability and Statistics II',
     dir: 'STA2002-Probability-and-Statistics-II',
