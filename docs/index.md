@@ -33,7 +33,7 @@ features:
     linkText: 进入课程
   - icon: 🌍
     title: GFN1000 · In Dialogue with Nature
-    details: 与自然对话（科学史与科学哲学通识）。已收录：Tutorial 0 课程导论、Tutorial 1 / Lecture 1 柏拉图、Lecture 2 亚里士多德、Lecture 3 欧几里得与 Tutorial 3、Lecture 4 牛顿与 Tutorial 4、Lecture 5 达尔文与 Tutorial 5、Lecture 6 沃森与 Tutorial 6、Lecture 7 卡森与 Tutorial 7、Lecture 8 庞加莱与 Tutorial 8、Lecture 9 卡德尔与 Tutorial 9（共 17 篇，逐题附 Tutorial 讨论题参考答案）。
+    details: 与自然对话（科学史与科学哲学通识）。已收录：Tutorial 0 课程导论、Tutorial 1 / Lecture 1 柏拉图、Lecture 2 亚里士多德、Lecture 3 欧几里得与 Tutorial 3、Lecture 4 牛顿与 Tutorial 4、Lecture 5 达尔文与 Tutorial 5、Lecture 6 沃森与 Tutorial 6、Lecture 7 卡森与 Tutorial 7、Lecture 8 庞加莱与 Tutorial 8、Lecture 9 卡德尔与 Tutorial 9、Lecture 10 李约瑟与 Tutorial 10（共 19 篇，逐题附 Tutorial 讨论题参考答案）。
     link: /GFN1000-In-Dialogue-with-Nature/
     linkText: 进入课程
   - icon: 📊

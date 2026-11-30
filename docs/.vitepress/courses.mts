@@ -338,6 +338,14 @@ export const courses: CourseEntry[] = [
         text: 'Tutorial 9 什么是人类心智？（What is the Human Mind?）',
         file: 't9-kandel',
       },
+      {
+        text: 'Lecture 10 — Needham',
+        file: 'l10-needham',
+      },
+      {
+        text: 'Tutorial 10 — Needham（What did the Chinese know about nature?）',
+        file: 't10-chinese-knowledge-of-nature',
+      },
     ],
   },
   {

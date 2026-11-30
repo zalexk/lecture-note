@@ -31,6 +31,8 @@
 | [Lecture 8 庞加莱：事实、直觉与科学之美](/GFN1000-In-Dialogue-with-Nature/l8-poincare) | Poincaré | L8（18 页） |
 | [Lecture 9 卡德尔：心智、记忆与还原论](/GFN1000-In-Dialogue-with-Nature/l9-kandel) | Kandel | L9（17 页） |
 | [Tutorial 9 什么是人类心智？](/GFN1000-In-Dialogue-with-Nature/t9-kandel) | What is the Human Mind? | T9（7 页）+ L9 |
+| [Lecture 10 李约瑟：中国古代有科学吗？](/GFN1000-In-Dialogue-with-Nature/l10-needham) | Needham | L10（20 页） |
+| [Tutorial 10 中国人对自然知道些什么？](/GFN1000-In-Dialogue-with-Nature/t10-chinese-knowledge-of-nature) | What did the Chinese know about nature? | T10（6 页）+ L10 |
 
 ::: tip 阅读顺序建议
 Lecture 与 Tutorial 交替推进：Lecture 负责知识本体，对应的 Tutorial 负责把同一主题的问题拆开讨论。L2 与 T2 合并在一篇笔记里；L1 与 T1 同样如此。每篇末尾的「Tutorial 讨论题与参考答案」逐题标注了【事实题】与【观点讨论】，后者给出 2–4 个角度与答题提示；Tutorial 独立成篇的讲次（T3–T9）则专门整理讨论题答案，知识本体回看对应 Lecture。
