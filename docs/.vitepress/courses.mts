@@ -418,6 +418,18 @@ export const courses: CourseEntry[] = [
         text: 'Lecture 16 单因素方差分析与 F 检验（One-way ANOVA and F Test）',
         file: 'lecture16-one-way-anova-and-f-test',
       },
+      {
+        text: 'Lecture 17 双因素方差分析（Two-way ANOVA）',
+        file: 'lecture17-two-way-anova',
+      },
+      {
+        text: 'Lecture 18 简单线性回归（Introduction to Regression）',
+        file: 'lecture18-introduction-to-regression',
+      },
+      {
+        text: 'Lecture 19 回归的置信区间与预测区间（More Regression）',
+        file: 'lecture19-more-regression',
+      },
     ],
   },
 ]
