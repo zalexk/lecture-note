@@ -15,3 +15,6 @@ Thumbs.db
 *.log
 
 .workbuddy/
+
+# 误挪目录的构建备份（dist.bak-* 一律不入库）
+dist.bak*
