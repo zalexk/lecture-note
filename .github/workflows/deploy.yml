@@ -41,6 +41,9 @@ jobs:
         run: npm ci
 
       - name: Build with VitePress
+        # 全站 100+ 份笔记在 Node 默认 ~4 GB 堆下于打包阶段 OOM（exit 134）；实测 6144 MB 可完成
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
         run: npm run docs:build
 
       - name: Upload artifact
