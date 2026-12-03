@@ -32,6 +32,7 @@
 | [Lecture 17 双因素方差分析](/STA2002-Probability-and-Statistics-II/lecture17-two-way-anova) | Two-way ANOVA | Lecture 17（42 页） |
 | [Lecture 18 简单线性回归](/STA2002-Probability-and-Statistics-II/lecture18-introduction-to-regression) | Introduction to Regression | Lecture 18（25 页） |
 | [Lecture 19 回归的置信区间与预测区间](/STA2002-Probability-and-Statistics-II/lecture19-more-regression) | More Regression | Lecture 19（17 页） |
+| [Lecture 20 似然比检验](/STA2002-Probability-and-Statistics-II/lecture20-likelihood-ratio-test) | Likelihood Ratio Test | Lecture 20（21 页） |
 
 ::: tip 这门课的主线
 第 1 讲把「随机变量 — 分布 — 矩 — 三大抽样分布 — 极限定理」这条链条补齐，第 2–3 讲做**点估计**，第 4–5 讲做**区间估计**，第 6–9 讲做**假设检验**。
@@ -49,6 +50,8 @@
 第 17–19 讲收尾：第 17 讲把同一套分解推到**两因素**（多出一块交互项 $SS(AB)$，且要先测交互、保留才测主效应）；第 18 讲换到**连续解释变量**的简单线性回归——正态噪声下最小二乘与最大似然重合，$\hat\alpha$、$\hat\beta$、$\hat\sigma^2$ 的分布全部到手；第 19 讲用它们给 $\alpha$、$\beta$、均值响应 $\mu(x)$ 与新观测 $Y_{n+1}$ 建区间，置信区间与预测区间差在根号里多出的那个 $1$。
 
 三讲的共同骨架是"**先分解，再数自由度，最后查表**"。理解这一层之后，$\chi^2$ 与 $F$ 就不再是两张要背的表，而是同一台机器在两个场景下的输出——第 16 讲还会验证 $m=2$ 时 $F$ 恰好等于 $t$ 的平方。
+
+第 20 讲收口：似然比检验（LRT）把前面学过的检验装回同一台机器——$z$、$t$、$\chi^2$、$F$ 的临界域都能写成 $\Lambda\leq k$ 的形式，教材还点名回归与方差分析的检验也属这一家族。要注意讲义用的等尾边界是对严格 LRT 的「轻微修改」，两者并不完全等价——这是本讲最容易被抹掉的一层。
 :::
 
 ::: warning 阅读提示

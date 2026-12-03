@@ -430,6 +430,10 @@ export const courses: CourseEntry[] = [
         text: 'Lecture 19 回归的置信区间与预测区间（More Regression）',
         file: 'lecture19-more-regression',
       },
+      {
+        text: 'Lecture 20 似然比检验（Likelihood Ratio Test）',
+        file: 'lecture20-likelihood-ratio-test',
+      },
     ],
   },
 ]
