@@ -28,6 +28,30 @@
 | [Lecture 13 树与二叉树](/CSC3100-Data-Structures/lecture13-tree-and-binary-tree) | Tree and Binary Tree | Lecture 13（共 30 页） |
 | [Lecture 14 二叉搜索树](/CSC3100-Data-Structures/lecture14-binary-search-tree) | Binary Search Tree | Lecture 14（共 30 页） |
 
+## 期末精华（Final Review）
+
+按课题重组全部考点（L1–L22 中期末范围内内容），并附基于历届考卷（2021–2025，61 道大题）的出题权重分析与重点预测。
+
+| 篇 | 主题 | 覆盖课件 |
+| --- | --- | --- |
+| [考试总览与重点预测](/CSC3100-Data-Structures/exam-00-overview-and-prediction) | Exam Prediction | 历届考卷合集 + 期中答案卷 |
+| [精 01 数组与链表](/CSC3100-Data-Structures/exam-01-arrays-and-linked-lists) | Arrays & Linked Lists | Lecture 3（数组部分）、7、8、1（ADT） |
+| [精 02 栈与队列](/CSC3100-Data-Structures/exam-02-stack-and-queue) | Stack & Queue | Lecture 9、10 |
+| [精 03 插入排序与归并排序](/CSC3100-Data-Structures/exam-03-insertion-and-merge-sort) | Insertion & Merge Sort | Lecture 4 |
+| [精 04 快速排序与其他排序](/CSC3100-Data-Structures/exam-04-quicksort-and-more-sorting) | Quicksort & More Sorting | Lecture 11、12 |
+| [精 05 渐进记号](/CSC3100-Data-Structures/exam-05-asymptotic-notations) | Asymptotic Notations | Lecture 5 |
+| [精 06 分治与递归的复杂度](/CSC3100-Data-Structures/exam-06-divide-and-conquer) | Divide-and-Conquer & Recurrence | Lecture 6 |
+| [精 07 树与二叉搜索树](/CSC3100-Data-Structures/exam-07-trees-and-bst) | Trees & BST | Lecture 13、14 |
+| [精 08 AVL 树](/CSC3100-Data-Structures/exam-08-avl-tree) | AVL Tree | Lecture 15 |
+| [精 09 堆](/CSC3100-Data-Structures/exam-09-heap) | Heap | Lecture 17 |
+| [精 10 哈希](/CSC3100-Data-Structures/exam-10-hashing) | Hashing | Lecture 18 |
+| [精 11 图与遍历 BFS/DFS](/CSC3100-Data-Structures/exam-11-graph-bfs-dfs) | Graph, BFS & DFS | Lecture 19 |
+| [精 12 最小生成树](/CSC3100-Data-Structures/exam-12-mst) | Minimum Spanning Tree | Lecture 20 |
+| [精 13 最短路径](/CSC3100-Data-Structures/exam-13-shortest-paths) | Shortest Paths | Lecture 21、22 |
+
+> [!NOTE] 范围说明
+> 期末不考的内容（Java basics、memory addressing、red-black trees、optional 标注）在精华笔记里只作一句话带过或不写。
+
 ::: tip 阅读顺序建议
 每篇笔记开头都有一节「一句话概括本讲在讲什么」，先把上一讲留下了什么、本讲怎么接上交代清楚；各节标题后都标了课件页码（如 `（p.6-11）`），方便对回原课件。文末的「诚实备注」会逐条列出课件笔误、由我补充的内容，以及数值复算的结果。
 :::

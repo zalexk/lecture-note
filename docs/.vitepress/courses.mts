@@ -94,7 +94,7 @@ export const courses: CourseEntry[] = [
     code: 'CSC3100',
     name: 'Data Structures',
     dir: 'CSC3100-Data-Structures',
-    summary: '数据结构 —— 从 Java 基础与内存模型出发，经渐进记号、递归与分治的复杂度分析，到链式与顺序结构的实现与代价，再到经典排序算法，以及树、二叉树与二叉搜索树的遍历、重建与动态集合操作。',
+    summary: '数据结构 —— 逐讲笔记覆盖 Java 基础到二叉搜索树；「期末精华」系列按课题重组全部考点（排序与复杂度、栈队列链表、树/AVL/堆、哈希、图算法），并给出基于历届考卷的出题权重分析与重点预测。',
     notes: [
       {
         text: 'Lecture 1 导论（Introduction）',
@@ -151,6 +151,76 @@ export const courses: CourseEntry[] = [
       {
         text: 'Lecture 14 二叉搜索树（Binary Search Tree）',
         file: 'lecture14-binary-search-tree',
+      },
+      {
+        text: '总览：考试重点预测（Exam Prediction）',
+        file: 'exam-00-overview-and-prediction',
+        group: '期末精华（Final Review）',
+      },
+      {
+        text: '精 01 数组与链表（Arrays & Linked Lists）',
+        file: 'exam-01-arrays-and-linked-lists',
+        group: '期末精华（Final Review）',
+      },
+      {
+        text: '精 02 栈与队列（Stack & Queue）',
+        file: 'exam-02-stack-and-queue',
+        group: '期末精华（Final Review）',
+      },
+      {
+        text: '精 03 插入排序与归并排序（Insertion & Merge Sort）',
+        file: 'exam-03-insertion-and-merge-sort',
+        group: '期末精华（Final Review）',
+      },
+      {
+        text: '精 04 快速排序与其他排序（Quicksort & More Sorting）',
+        file: 'exam-04-quicksort-and-more-sorting',
+        group: '期末精华（Final Review）',
+      },
+      {
+        text: '精 05 渐进记号（Asymptotic Notations）',
+        file: 'exam-05-asymptotic-notations',
+        group: '期末精华（Final Review）',
+      },
+      {
+        text: '精 06 分治与递归的复杂度（Divide-and-Conquer）',
+        file: 'exam-06-divide-and-conquer',
+        group: '期末精华（Final Review）',
+      },
+      {
+        text: '精 07 树与二叉搜索树（Trees & BST）',
+        file: 'exam-07-trees-and-bst',
+        group: '期末精华（Final Review）',
+      },
+      {
+        text: '精 08 AVL 树（AVL Tree）',
+        file: 'exam-08-avl-tree',
+        group: '期末精华（Final Review）',
+      },
+      {
+        text: '精 09 堆（Heap）',
+        file: 'exam-09-heap',
+        group: '期末精华（Final Review）',
+      },
+      {
+        text: '精 10 哈希（Hashing）',
+        file: 'exam-10-hashing',
+        group: '期末精华（Final Review）',
+      },
+      {
+        text: '精 11 图与遍历 BFS/DFS（Graph Traversal）',
+        file: 'exam-11-graph-bfs-dfs',
+        group: '期末精华（Final Review）',
+      },
+      {
+        text: '精 12 最小生成树（MST）',
+        file: 'exam-12-mst',
+        group: '期末精华（Final Review）',
+      },
+      {
+        text: '精 13 最短路径（Shortest Paths）',
+        file: 'exam-13-shortest-paths',
+        group: '期末精华（Final Review）',
       },
     ],
   },

@@ -18,7 +18,7 @@ features:
     linkText: 进入课程
   - icon: 🌲
     title: CSC3100 · Data Structures
-    details: 数据结构。已收录：Lecture 1 导论、Lecture 2 Java 基础、Lecture 3 内存与数组、Lecture 4 插入排序与归并排序、Lecture 5 渐进记号、Lecture 6 分治与递归的复杂度、Lecture 7 表 ADT 与链表、Lecture 8 表的应用、Lecture 9 栈、Lecture 10 队列、Lecture 11 快速排序、Lecture 12 更多排序算法、Lecture 13 树与二叉树、Lecture 14 二叉搜索树（共 14 讲）。
+    details: 数据结构。已收录：Lecture 1–14 逐讲笔记（共 14 讲）；另附「期末精华」系列 14 篇——按课题重组全部考点（数组链表、栈队列、排序、渐进记号、分治、树/BST/AVL、堆、哈希、图遍历、MST、最短路径），含基于历届考卷的出题权重分析与重点预测。
     link: /CSC3100-Data-Structures/
     linkText: 进入课程
   - icon: 🔌
