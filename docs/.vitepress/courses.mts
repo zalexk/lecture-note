@@ -280,6 +280,14 @@ export const courses: CourseEntry[] = [
         text: 'Ch9 有限状态机（Finite State Machine）',
         file: 'chap9-finite-state-machine',
       },
+      {
+        text: 'Ch10 计数器（Counter）',
+        file: 'chap10-counter',
+      },
+      {
+        text: 'Ch11 存储器与逻辑阵列（Memory & Logic Arrays）',
+        file: 'chap11-memory-and-logic-arrays',
+      },
     ],
   },
   {
