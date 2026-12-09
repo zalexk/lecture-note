@@ -55,3 +55,32 @@
 ::: tip 阅读顺序建议
 每篇笔记开头都有一节「一句话概括本讲在讲什么」，先把上一讲留下了什么、本讲怎么接上交代清楚；各节标题后都标了课件页码（如 `（p.6-11）`），方便对回原课件。文末的「诚实备注」会逐条列出课件笔误、由我补充的内容，以及数值复算的结果。
 :::
+
+## 期末题型大全
+
+把 11 套历届卷（2023 年 1 月期末、2022 年夏季期末、final exam samples，以及 Questions & Model Solutions 里的 A–H 八套）拆成 14 个课题、102 个题型。每个题型按「识别特征 → 原题 → 官方答案 → 解题步骤 → 答案复盘 → 易错点 → 变体」写：原题与官方答案保留英文原文，解题思路与复盘用中文，逐题标注卷别、题号、分值与页码。
+
+| 篇 | 主题 | 题型数 |
+| --- | --- | --- |
+| [00 总纲](/CSC3100-Data-Structures/final-00-overview) | 使用说明、按卷索引、复习路线 | — |
+| [01 复杂度分析与递归](/CSC3100-Data-Structures/final-01-complexity-and-recursion) | Complexity Analysis and Recursion | 9 |
+| [02 数组与内存布局](/CSC3100-Data-Structures/final-02-arrays-and-memory-layout) | Arrays and Memory Layout | 8 |
+| [03 链表](/CSC3100-Data-Structures/final-03-linked-lists) | Linked Lists | 9 |
+| [04 栈与队列](/CSC3100-Data-Structures/final-04-stack-and-queue) | Stack and Queue | 10 |
+| [05 比较排序](/CSC3100-Data-Structures/final-05-comparison-sorting) | Comparison Sorting | 8 |
+| [06 线性时间排序](/CSC3100-Data-Structures/final-06-linear-time-sorting) | Linear-Time Sorting | 5 |
+| [07 堆与堆排序](/CSC3100-Data-Structures/final-07-heap-and-heapsort) | Heap and Heapsort | 6 |
+| [08 树与二叉树](/CSC3100-Data-Structures/final-08-tree-and-binary-tree) | Trees and Binary Trees | 8 |
+| [09 二叉搜索树](/CSC3100-Data-Structures/final-09-binary-search-tree) | Binary Search Trees | 10 |
+| [10 AVL 树与平衡](/CSC3100-Data-Structures/final-10-avl-tree-and-balance) | AVL Trees and Balance | 4 |
+| [11 哈希](/CSC3100-Data-Structures/final-11-hashing) | Hashing | 7 |
+| [12 图基础与遍历](/CSC3100-Data-Structures/final-12-graph-basics-and-traversal) | Graph Basics and Traversal | 7 |
+| [13 最小生成树](/CSC3100-Data-Structures/final-13-minimum-spanning-tree) | Minimum Spanning Tree | 6 |
+| [14 最短路径](/CSC3100-Data-Structures/final-14-shortest-paths) | Shortest Paths | 5 |
+| [99 考前速查](/CSC3100-Data-Structures/final-99-cheatsheet) | Cheatsheet | — |
+
+::: tip 期末怎么用
+先把 [00 总纲](/CSC3100-Data-Structures/final-00-overview) 的「题型索引」扫一遍，认出「这题归哪一章」；再照章节的「解题步骤」手推一遍原题，最后对「答案复盘」看自己踩了哪条。考前两小时只看 [99 考前速查](/CSC3100-Data-Structures/final-99-cheatsheet)——复杂度总表、排序九宫格、树与平衡恒等式、图算法对照、二十条易错。
+
+全书标出若干处官方答案与图注的勘误（例如 2023 年 1 月第 5 题的图实际只有 10 条边，Dijkstra 终值因此与常见答案不同），这些都在各章 「答案复盘」 里写明依据。
+:::

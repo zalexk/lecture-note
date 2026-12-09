@@ -222,6 +222,86 @@ export const courses: CourseEntry[] = [
         file: 'exam-13-shortest-paths',
         group: '期末精华（Final Review）',
       },
+      {
+        text: '00 总纲',
+        file: 'final-00-overview',
+        group: '期末题型大全（Final Question Types）',
+      },
+      {
+        text: '01 复杂度分析与递归',
+        file: 'final-01-complexity-and-recursion',
+        group: '期末题型大全（Final Question Types）',
+      },
+      {
+        text: '02 数组与内存布局',
+        file: 'final-02-arrays-and-memory-layout',
+        group: '期末题型大全（Final Question Types）',
+      },
+      {
+        text: '03 链表',
+        file: 'final-03-linked-lists',
+        group: '期末题型大全（Final Question Types）',
+      },
+      {
+        text: '04 栈与队列',
+        file: 'final-04-stack-and-queue',
+        group: '期末题型大全（Final Question Types）',
+      },
+      {
+        text: '05 比较排序',
+        file: 'final-05-comparison-sorting',
+        group: '期末题型大全（Final Question Types）',
+      },
+      {
+        text: '06 线性时间排序',
+        file: 'final-06-linear-time-sorting',
+        group: '期末题型大全（Final Question Types）',
+      },
+      {
+        text: '07 堆与堆排序',
+        file: 'final-07-heap-and-heapsort',
+        group: '期末题型大全（Final Question Types）',
+      },
+      {
+        text: '08 树与二叉树',
+        file: 'final-08-tree-and-binary-tree',
+        group: '期末题型大全（Final Question Types）',
+      },
+      {
+        text: '09 二叉搜索树',
+        file: 'final-09-binary-search-tree',
+        group: '期末题型大全（Final Question Types）',
+      },
+      {
+        text: '10 AVL 树与平衡',
+        file: 'final-10-avl-tree-and-balance',
+        group: '期末题型大全（Final Question Types）',
+      },
+      {
+        text: '11 哈希',
+        file: 'final-11-hashing',
+        group: '期末题型大全（Final Question Types）',
+      },
+      {
+        text: '12 图基础与遍历',
+        file: 'final-12-graph-basics-and-traversal',
+        group: '期末题型大全（Final Question Types）',
+      },
+      {
+        text: '13 最小生成树',
+        file: 'final-13-minimum-spanning-tree',
+        group: '期末题型大全（Final Question Types）',
+      },
+      {
+        text: '14 最短路径',
+        file: 'final-14-shortest-paths',
+        group: '期末题型大全（Final Question Types）',
+      },
+      {
+        text: '99 考前速查',
+        file: 'final-99-cheatsheet',
+        group: '期末题型大全（Final Question Types）',
+      },
     ],
   },
   {
