@@ -53,3 +53,36 @@ Ch4 解决"给定功能怎么写出一条尽量短的布尔式"，Ch5 紧接着�
 
 Ch7–Ch9 是同一条链的三级台阶：Ch7 先造出能记住一位的元件（锁存器与触发器），并把 Ch6 末尾的传播延迟、污染延迟接成建立/保持时间约束；Ch8 把这些元件串成移位寄存器，第一次让"状态"按拍流动；Ch9 再把状态抽象成状态机，给出从文字需求到电路的一整套设计流程。**读 Ch9 的时序分析（p31–p40）之前务必先读 Ch6 的 $t_{pd}$ / $t_{cd}$ 与 Ch7 的触发器**——$T_c \ge t_{pcq}+t_{pd}+t_{setup}$ 这条式子里的每一项都来自前几章。Ch10 把 Ch9 的设计法收到最规律的特例——计数器；Ch11 换一个视角讲存储阵列，并揭示存储器与查找表（LUT）是同一种硬件的两种用法。
 :::
+
+## 期末题型大全
+
+把四套历届期末卷（2024、2025 春、2025 秋、2026）与 HW4–HW6 拆成 11 个课题、18 章、76 个题型。每个题型按「识别特征 → 原题 → 官方答案 → 解题步骤 → 答案复盘 → 易错点 → 变体」写：原题与答案保留英文原文，解题思路与复盘用中文，逐行说明官方答案依据的规则。
+
+| 篇 | 主题 | 题型数 |
+| --- | --- | --- |
+| [00 总纲](/ECE2050-Digital-Logic-and-Systems/final-00-overview) | 使用说明、考试信息、按卷索引、复习路线 | — |
+| [01 数制与编码转换](/ECE2050-Digital-Logic-and-Systems/final-01-number-systems-and-conversion) | Number Systems and Conversion | 5 |
+| [02 补码与有符号算术](/ECE2050-Digital-Logic-and-Systems/final-02-twos-complement-and-signed-arithmetic) | Two's Complement and Signed Arithmetic | 5 |
+| [03 浮点与校验编码](/ECE2050-Digital-Logic-and-Systems/final-03-floating-point-and-codes) | Floating Point and Codes | 2 |
+| [04 布尔代数化简](/ECE2050-Digital-Logic-and-Systems/final-04-boolean-algebra) | Boolean Algebra and Simplification | 2 |
+| [05 标准形式与逻辑互转](/ECE2050-Digital-Logic-and-Systems/final-05-canonical-forms) | Canonical Forms and Logic Conversion | 5 |
+| [06 卡诺图与门级实现](/ECE2050-Digital-Logic-and-Systems/final-06-karnaugh-maps) | Karnaugh Maps and Gate-Level Implementation | 4 |
+| [07 译码器、MUX 与编码器](/ECE2050-Digital-Logic-and-Systems/final-07-decoders-mux-encoders) | Decoders, Multiplexers and Encoders | 3 |
+| [08 加法器与奇偶校验](/ECE2050-Digital-Logic-and-Systems/final-08-adders-and-parity) | Adders and Parity Circuits | 3 |
+| [09 锁存器与触发器](/ECE2050-Digital-Logic-and-Systems/final-09-latches-and-flip-flops) | Latches and Flip-Flops | 7 |
+| [10 时序参数与约束](/ECE2050-Digital-Logic-and-Systems/final-10-timing-parameters) | Timing Parameters and Constraints | 3 |
+| [11 同步时序电路分析](/ECE2050-Digital-Logic-and-Systems/final-11-sequential-analysis) | Synchronous Sequential Circuit Analysis | 6 |
+| [12 同步计数器设计](/ECE2050-Digital-Logic-and-Systems/final-12-counter-design) | Synchronous Counter Design | 3 |
+| [13 寄存器与移位寄存器](/ECE2050-Digital-Logic-and-Systems/final-13-registers-and-shift-registers) | Registers and Shift Registers | 8 |
+| [14 计数器应用与数字钟](/ECE2050-Digital-Logic-and-Systems/final-14-counter-applications) | Counter Applications and Digital Clock | 5 |
+| [15 FSM 设计](/ECE2050-Digital-Logic-and-Systems/final-15-fsm-design) | Finite State Machine Design | 5 |
+| [16 存储器与逻辑阵列](/ECE2050-Digital-Logic-and-Systems/final-16-memory-and-logic-arrays) | Memory and Logic Arrays | 2 |
+| [17 VHDL 与 Verilog 填空](/ECE2050-Digital-Logic-and-Systems/final-17-vhdl-fill-in) | VHDL and Verilog Fill-in | 4 |
+| [18 概念判断题](/ECE2050-Digital-Logic-and-Systems/final-18-concept-judgement) | Concept Judgement | 40 句 |
+| [99 考前速查](/ECE2050-Digital-Logic-and-Systems/final-99-cheatsheet) | 一页速查 | — |
+
+::: tip 期末怎么用
+期末卷固定 9 题 120 分钟：Q1 十句判断、Q9 一道 VHDL 填空，中间七题来回重复四个老课题——数制与补码、布尔化简与卡诺图、组合构件（译码器/MUX/加法器/奇偶）、时序（触发器、计数器、状态机）。先读 [00 总纲](/ECE2050-Digital-Logic-and-Systems/final-00-overview) 的「按卷子索引」，把四套卷的同一位置串起来看；考前两小时只看 [99 考前速查](/ECE2050-Digital-Logic-and-Systems/final-99-cheatsheet)。
+
+全书标出 12 处官方答案勘误（例如 F2026 Q4 的 hold 检查把 $t_{cd}$ 写成了 $t_{pd}$），都在各章 `> **勘误**` 引用块里并附 Python 复算；照抄官方答案之前先看一眼。
+:::

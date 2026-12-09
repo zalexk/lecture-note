@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="320" viewBox="0 0 680 320" style="max-width:100%;height:auto" font-family="Helvetica, Arial, sans-serif">
+  <!-- 输入信号 -->
+  <g stroke="#555" stroke-width="1.5" fill="none">
+    <line x1="20" y1="80"  x2="110" y2="80"/>
+    <line x1="20" y1="100" x2="110" y2="100"/>
+    <line x1="20" y1="170" x2="110" y2="170"/>
+    <line x1="20" y1="190" x2="110" y2="190"/>
+    <line x1="20" y1="260" x2="110" y2="260"/>
+    <line x1="20" y1="280" x2="110" y2="280"/>
+  </g>
+
+  <!-- 三个 2 输入 NAND -->
+  <g fill="#ffffff" stroke="#1f4e79" stroke-width="1.5">
+    <rect x="110" y="68"  width="64" height="44" rx="8"/>
+    <rect x="110" y="158" width="64" height="44" rx="8"/>
+    <rect x="110" y="248" width="64" height="44" rx="8"/>
+    <circle cx="178" cy="90"  r="4"/>
+    <circle cx="178" cy="180" r="4"/>
+    <circle cx="178" cy="270" r="4"/>
+  </g>
+  <g font-size="11" fill="#1f4e79" text-anchor="middle">
+    <text x="142" y="95">NAND</text>
+    <text x="142" y="185">NAND</text>
+    <text x="142" y="275">NAND</text>
+  </g>
+
+  <!-- 三个 NAND 到 3 输入 NAND 的连线 -->
+  <g stroke="#555" stroke-width="1.5" fill="none">
+    <line x1="182" y1="90"  x2="380" y2="90"/>
+    <line x1="182" y1="180" x2="380" y2="180"/>
+    <line x1="182" y1="270" x2="380" y2="270"/>
+  </g>
+
+  <!-- 3 输入 NAND -->
+  <g fill="#ffffff" stroke="#1f4e79" stroke-width="1.5">
+    <rect x="380" y="68" width="78" height="224" rx="10"/>
+    <circle cx="462" cy="180" r="4"/>
+  </g>
+  <text x="419" y="184" font-size="11" fill="#1f4e79" text-anchor="middle" transform="rotate(-90 419 184)">NAND3</text>
+
+  <!-- 输出 -->
+  <line x1="466" y1="180" x2="560" y2="180" stroke="#555" stroke-width="1.5"/>
+  <text x="566" y="185" font-size="11" fill="#1f4e79">Y = AB + AC + BC</text>
+
+  <!-- 输入标签 -->
+  <g font-size="12" fill="#333" text-anchor="middle">
+    <text x="10" y="84">A</text>
+    <text x="10" y="104">B</text>
+    <text x="10" y="174">A</text>
+    <text x="10" y="194">C</text>
+    <text x="10" y="264">B</text>
+    <text x="10" y="284">C</text>
+  </g>
+</svg>
