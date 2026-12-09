@@ -88,6 +88,91 @@ export const courses: CourseEntry[] = [
         text: 'LN8 图论初步（Introduction to Graphs）',
         file: 'ln8-introduction-to-graphs',
       },
+      {
+        text: '00 总纲',
+        file: 'final-00-overview',
+        group: '期末题型大全（Final Question Types）',
+      },
+      {
+        text: '01 命题逻辑与真值表（Propositional Logic and Truth Tables）',
+        file: 'final-01-propositional-logic',
+        group: '期末题型大全（Final Question Types）',
+      },
+      {
+        text: '02 集合、幂集与容斥（Sets, Power Sets and Inclusion–Exclusion）',
+        file: 'final-02-sets-power-sets-inclusion-exclusion',
+        group: '期末题型大全（Final Question Types）',
+      },
+      {
+        text: '03 谓词逻辑与序关系（Predicate Logic and Order Relations）',
+        file: 'final-03-predicate-logic-and-order-relations',
+        group: '期末题型大全（Final Question Types）',
+      },
+      {
+        text: '04 数学归纳法（Mathematical Induction）',
+        file: 'final-04-mathematical-induction',
+        group: '期末题型大全（Final Question Types）',
+      },
+      {
+        text: '05 递归定义与递推关系（Recursive Definitions and Recurrences）',
+        file: 'final-05-recursive-definitions-and-recurrences',
+        group: '期末题型大全（Final Question Types）',
+      },
+      {
+        text: '06 整除、gcd 与素数（Divisibility, GCD and Primes）',
+        file: 'final-06-divisibility-gcd-and-primes',
+        group: '期末题型大全（Final Question Types）',
+      },
+      {
+        text: '07 模算术与欧拉定理（Modular Arithmetic and Euler’s Theorem）',
+        file: 'final-07-modular-arithmetic-and-euler',
+        group: '期末题型大全（Final Question Types）',
+      },
+      {
+        text: '08 双计数与组合恒等式（Double Counting and Combinatorial Identities）',
+        file: 'final-08-double-counting-and-identities',
+        group: '期末题型大全（Final Question Types）',
+      },
+      {
+        text: '09 星星棒、满射与鸽巢（Stars and Bars, Surjections and Pigeonhole）',
+        file: 'final-09-stars-and-bars-surjections-pigeonhole',
+        group: '期末题型大全（Final Question Types）',
+      },
+      {
+        text: '10 牌型计数与对称性（Poker Counting and Symmetry）',
+        file: 'final-10-poker-counting-and-symmetry',
+        group: '期末题型大全（Final Question Types）',
+      },
+      {
+        text: '11 图的基本概念与度序列（Graph Basics and Degree Sequences）',
+        file: 'final-11-graph-basics-and-degree-sequences',
+        group: '期末题型大全（Final Question Types）',
+      },
+      {
+        text: '12 树与连通性（Trees and Connectivity）',
+        file: 'final-12-trees-and-connectivity',
+        group: '期末题型大全（Final Question Types）',
+      },
+      {
+        text: '13 平面图与图着色（Planar Graphs and Colouring）',
+        file: 'final-13-planar-graphs-and-colouring',
+        group: '期末题型大全（Final Question Types）',
+      },
+      {
+        text: '14 匹配与稳定匹配（Matchings and Stable Matchings）',
+        file: 'final-14-matchings-and-stable-matchings',
+        group: '期末题型大全（Final Question Types）',
+      },
+      {
+        text: '15 基数与可数性（Cardinality and Countability）',
+        file: 'final-15-cardinality-and-countability',
+        group: '期末题型大全（Final Question Types）',
+      },
+      {
+        text: '99 常用公式与结论速查（Formula Sheet）',
+        file: 'final-99-cheatsheet',
+        group: '期末题型大全（Final Question Types）',
+      },
     ],
   },
   {
