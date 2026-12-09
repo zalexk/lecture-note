@@ -1,5 +1,5 @@
 {
-  "buildCommand": "npm run docs:build",
+  "buildCommand": "NODE_OPTIONS=--max-old-space-size=5632 npm run docs:build",
   "outputDirectory": "docs/.vitepress/dist",
   "cleanUrls": true
 }
