@@ -28,7 +28,7 @@ features:
     linkText: 进入课程
   - icon: 📗
     title: ECO2021 · Principles of Macroeconomics
-    details: 宏观经济学原理。已收录：Ch4 支出、收入与 GDP、Ch5 通胀与物价水平、Ch6 工资与失业、Ch7 经济增长、Ch8 储蓄与可贷资金市场、Ch9 货币与金融中介、Ch10 短期经济波动、Ch11 财政政策、Ch12 货币政策与美联储、Ch13 凯恩斯 AD-AS 模型、Ch14 宏观经济政策（共 11 讲）。
+    details: 宏观经济学原理。已收录：Ch4 支出、收入与 GDP、Ch5 通胀与物价水平、Ch6 工资与失业、Ch7 经济增长、Ch8 储蓄与可贷资金市场、Ch9 货币与金融中介、Ch10 短期经济波动、Ch11 财政政策、Ch12 货币政策与美联储、Ch13 凯恩斯 AD-AS 模型、Ch14 宏观经济政策、Ch15 汇率、国际贸易与资本流动（共 12 讲）。
     link: /ECO2021-Principles-of-Macroeconomics/
     linkText: 进入课程
   - icon: 🌍

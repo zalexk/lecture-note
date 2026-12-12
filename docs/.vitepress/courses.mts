@@ -525,6 +525,10 @@ export const courses: CourseEntry[] = [
         text: 'Ch14 宏观经济政策（Macroeconomic Policy）',
         file: 'ch14-macroeconomic-policy',
       },
+      {
+        text: 'Ch15 汇率、国际贸易与资本流动（Exchange Rates, International Trade, and Capital Flows）',
+        file: 'ch15-exchange-rates-international-trade-and-capital-flows',
+      },
     ],
   },
   {
