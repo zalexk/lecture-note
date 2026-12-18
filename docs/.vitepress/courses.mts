@@ -195,7 +195,7 @@ export const courses: CourseEntry[] = [
     code: 'CSC3100',
     name: 'Data Structures',
     dir: 'CSC3100-Data-Structures',
-    summary: '数据结构 —— 逐讲笔记覆盖 Java 基础到二叉搜索树；「期末精华」系列按课题重组全部考点（排序与复杂度、栈队列链表、树/AVL/堆、哈希、图算法），并给出基于历届考卷的出题权重分析与重点预测。',
+    summary: '数据结构 —— 逐讲笔记覆盖 Java 基础、排序、树、堆、哈希与图算法，含手算过程、代码与自测；「期末精华」系列按课题重组全部考点，并给出基于历届考卷的出题权重分析与重点预测。',
     notes: [
       {
         text: 'Lecture 1 导论（Introduction）',
@@ -252,6 +252,46 @@ export const courses: CourseEntry[] = [
       {
         text: 'Lecture 14 二叉搜索树（Binary Search Tree）',
         file: 'lecture14-binary-search-tree',
+      },
+      {
+        text: 'Lecture 15 AVL 树与样卷解析（AVL Trees and Sample Midterm Solutions）',
+        file: 'lecture15-avl-tree-and-sample-midterm-solutions',
+      },
+      {
+        text: 'Lecture 16 红黑树（Red-Black Trees）',
+        file: 'lecture16-red-black-trees',
+      },
+      {
+        text: 'Lecture 17 堆与优先队列（Heaps and Priority Queues）',
+        file: 'lecture17-heaps-and-priority-queues',
+      },
+      {
+        text: 'Lecture 18 哈希表（Hashing）',
+        file: 'lecture18-hashing',
+      },
+      {
+        text: 'Lecture 19 图、BFS 与 DFS（Graphs, BFS, DFS）',
+        file: 'lecture19-graph-bfs-dfs',
+      },
+      {
+        text: 'Lecture 20 最小生成树（Minimum Spanning Tree）',
+        file: 'lecture20-minimum-spanning-tree',
+      },
+      {
+        text: 'Lecture 21 最短路：BFS 与 Dijkstra（Shortest Path）',
+        file: 'lecture21-shortest-path-dijkstra',
+      },
+      {
+        text: 'Lecture 22 全源最短路（All-Pairs Shortest Paths）',
+        file: 'lecture22-all-pairs-shortest-paths',
+      },
+      {
+        text: 'Lecture 23 负权最短路、Bellman–Ford 与拓扑排序（Bellman–Ford and Topological Sort）',
+        file: 'lecture23-bellman-ford-and-topological-sort',
+      },
+      {
+        text: 'Lecture 24 Java 数据结构（Java Data Structures）',
+        file: 'lecture24-java-data-structures',
       },
       {
         text: '总览：考试重点预测（Exam Prediction）',

@@ -1,6 +1,6 @@
 # CSC3100 · Data Structures
 
-从 Java 基础与内存模型，到渐进记号与复杂度分析，再到链表、栈、队列等基础结构的实现与代价。
+从 Java 基础与内存模型，到渐进记号、链表、栈、队列等基础结构，再到 AVL、红黑树、堆、哈希与图算法。逐讲笔记把机制拆开、把手算过程写全，并附自测与易错点。
 
 | 项目 | 内容 |
 | --- | --- |
@@ -27,6 +27,16 @@
 | [Lecture 12 更多排序算法](/CSC3100-Data-Structures/lecture12-more-sorting-algorithms) | More Sorting Algorithms | Lecture 12（共 30 页） |
 | [Lecture 13 树与二叉树](/CSC3100-Data-Structures/lecture13-tree-and-binary-tree) | Tree and Binary Tree | Lecture 13（共 30 页） |
 | [Lecture 14 二叉搜索树](/CSC3100-Data-Structures/lecture14-binary-search-tree) | Binary Search Tree | Lecture 14（共 30 页） |
+| [Lecture 15 AVL 树与样卷解析](/CSC3100-Data-Structures/lecture15-avl-tree-and-sample-midterm-solutions) | AVL Trees and Sample Midterm Solutions | Lecture 15（共 49 页，含 2023 夏季样卷全解） |
+| [Lecture 16 红黑树](/CSC3100-Data-Structures/lecture16-red-black-trees) | Red-Black Trees | Lecture 16（共 39 页） |
+| [Lecture 17 堆与优先队列](/CSC3100-Data-Structures/lecture17-heaps-and-priority-queues) | Heaps and Priority Queues | Lecture 17（共 34 页） |
+| [Lecture 18 哈希表](/CSC3100-Data-Structures/lecture18-hashing) | Hashing | Lecture 18（共 36 页） |
+| [Lecture 19 图、BFS 与 DFS](/CSC3100-Data-Structures/lecture19-graph-bfs-dfs) | Graphs, BFS, DFS | Lecture 19（共 32 页） |
+| [Lecture 20 最小生成树](/CSC3100-Data-Structures/lecture20-minimum-spanning-tree) | Minimum Spanning Tree | Lecture 20（共 33 页） |
+| [Lecture 21 最短路：BFS 与 Dijkstra](/CSC3100-Data-Structures/lecture21-shortest-path-dijkstra) | Shortest Path: BFS and Dijkstra | Lecture 21（共 35 页） |
+| [Lecture 22 全源最短路](/CSC3100-Data-Structures/lecture22-all-pairs-shortest-paths) | All-Pairs Shortest Paths（Floyd） | Lecture 22（共 26 页） |
+| [Lecture 23 负权最短路、Bellman–Ford 与拓扑排序](/CSC3100-Data-Structures/lecture23-bellman-ford-and-topological-sort) | Bellman–Ford and Topological Sort | Lecture 23（共 25 页） |
+| [Lecture 24 Java 数据结构](/CSC3100-Data-Structures/lecture24-java-data-structures) | Java Data Structures | Lecture 24（共 38 页；课件注明期末不考） |
 
 ## 期末精华（Final Review）
 
