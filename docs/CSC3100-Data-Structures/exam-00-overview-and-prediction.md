@@ -13,7 +13,7 @@ title: 考试总览与重点预测（Exam Overview & Prediction）
 
 ## 考试范围
 
-期末覆盖所有 slides，**除了**：Java basics（Lecture 2）、memory addressing（Lecture 3 内的一部分）、red-black trees（Lecture 16）、slides 里标 optional / excluded 的内容。
+期末覆盖所有 slides，**除了**：Java basics（Lecture 2）、memory addressing（Lecture 3 内的一部分）、red-black trees（Lecture 16）、Java 自带数据结构（Lecture 24，不在范围）、slides 里标 optional / excluded 的内容。
 
 ## 主题权重图
 
@@ -59,7 +59,7 @@ title: 考试总览与重点预测（Exam Overview & Prediction）
 | **堆 / HeapSort** | 2021 Summer 一道 20 分大题 | 数组建 max-heap 逐图演示、升序 HeapSort 逐图演示（A 卷 Q6 是唯一模板） |
 | **图：BFS/DFS/MST** | 2021 Fall Final 两道大题 | 按字母序跑 DFS/BFS 写访问序、Kruskal/Prim 求 MST、拓扑序、连通分量 |
 | **哈希碰撞处理** | 仅"直址表思想"考过 2 次 | 给 hash 函数和 key 序列画最终表状态（chaining / 线性探测 / 二次探测 / 双重哈希） |
-| **最短路径** | 0 次 | Dijkstra 逐帧 dist 表、Floyd 逐 k 矩阵、负权边反例 |
+| **最短路径 / 负权 / 拓扑排序** | 最短路 0 次；拓扑序 1 次（2021 Fall Final Q4） | Dijkstra 逐帧 dist 表、Floyd 逐 k 矩阵、负权边反例、Bellman-Ford 逐轮表与负环检测（第 V 遍判定）、拓扑序 |
 
 期中考过的主题在期末大概率**组合/加深**重现：BST 画树可能升级为"插入+删除+AVL 旋转"连续操作；渐进证明可能配主定理（历年仅有的两道主定理题都要求先写递归式再求解）。
 
@@ -70,7 +70,7 @@ title: 考试总览与重点预测（Exam Overview & Prediction）
 :::
 
 ::: info 第二梯队：期末高危、期中零覆盖（slides 依从，必须自己动手画）
-[AVL 树](exam-08-avl-tree) · [堆](exam-09-heap) · [哈希](exam-10-hashing) · [图与遍历](exam-11-graph-bfs-dfs) · [最小生成树](exam-12-mst) · [最短路径](exam-13-shortest-paths)
+[AVL 树](exam-08-avl-tree) · [堆](exam-09-heap) · [哈希](exam-10-hashing) · [图与遍历](exam-11-graph-bfs-dfs) · [最小生成树](exam-12-mst) · [最短路径](exam-13-shortest-paths) · [负权最短路与拓扑排序](exam-14-negative-weights-and-topological-sort)
 :::
 
 ::: info 第三梯队：稳定出题但题型固定（各刷 2–3 道模板题即可）
@@ -84,6 +84,7 @@ title: 考试总览与重点预测（Exam Overview & Prediction）
 - [ ] 母题清单 10 项，每项手做一遍（尤其 BST 画树两种画法、一数组两栈、两个渐进证明）
 - [ ] AVL 四种旋转手画一遍；建 max-heap + HeapSort 按 2021 Summer Q6 走一遍
 - [ ] 图题：找一张 8–11 结点的图，按字母序跑 DFS、BFS、Kruskal 各一遍
+- [ ] 负权图按指定边序手跑一遍 Bellman-Ford（$V-1$ 轮）＋ 第 $V$ 遍判负环；再对一张 DAG 用队列版写拓扑序
 - [ ] 哈希：给 $h(k)=k \bmod m$ 的序列分别用 chaining 和 open addressing 画表
 - [ ] 循环队列判空判满公式：按题面约定现场推，不默背
 

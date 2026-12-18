@@ -4,7 +4,7 @@ title: 精 13 最短路径（Shortest Paths）
 
 # 图的最短路径（shortest paths）：Dijkstra 与 Floyd
 
-> 基于课件（PDF/PPT）整理，覆盖 Lecture 21–22 与 Tutorial 12。前置知识：[图与遍历](exam-11-graph-bfs-dfs)。延伸阅读：https://www.hello-algo.com/chapter_graph/shortest_path/
+> 基于课件（PDF/PPT）整理，覆盖 Lecture 21–22 与 Tutorial 12。前置知识：[图与遍历](exam-11-graph-bfs-dfs)。延伸阅读：https://www.hello-algo.com/chapter_graph/shortest_path/ 。讲义后半段（Lecture 23：负权环、Bellman-Ford 展开、拓扑排序）另见 [负权最短路与拓扑排序](exam-14-negative-weights-and-topological-sort)。
 
 ::: tip TL;DR
 这一章回答"在带权图上怎么走总代价最小"。所有算法共用一个原子操作：**边松弛**（relaxation）——发现绕 u 中转到 v 更近，就更新 d[v]。无权图用 BFS（$O(\lvert V\rvert+\lvert E\rvert)$）；非负权单源用 Dijkstra（堆版 $O((\lvert V\rvert+\lvert E\rvert)\log \lvert V\rvert)$，每轮把最近的点"盖章"）；全对最短路用 Floyd-Warshall（三重循环 $O(\lvert V\rvert^3)$，逐层扩大允许的中转点集合，允许负权边）；有负权的单源用 Bellman-Ford（$O(\lvert V\rvert \lvert E\rvert)$，顺带检测负环）。考试最高频的两道手算题：Dijkstra 逐步填 dist 表、Floyd 逐 k 层更新矩阵——都要练到一步步不出错。负权边会让 Dijkstra 悄悄给错答案，选型题爱考这个。
@@ -222,9 +222,9 @@ path(q, r):
 
 例：P[1][4]=6，P[6][3]=3，P[3][4]=0 → 递归出 1→6 段、打印 v6、再 6→3 段打印 v3、3→4 无中转 → 完整路径 v₁, v₆, v₃, v₄。
 
-## 六、Bellman-Ford：有负权时的单源（一页带过）
+## 六、Bellman-Ford：有负权时的单源（详见 exam-14）
 
-两讲正文只在提纲里点名 Bellman-Ford（"负权图 → Bellman-Ford"），没有展开推导，Tutorial 也只把它放进选型表。但选型对比题可能考，最低限度记住三点：
+本讲只在提纲里点名 Bellman-Ford（"负权图 → Bellman-Ford"）；逐轮手算、负环检测、三条正确性性质都在 Lecture 23，已单独写成 [负权最短路（Bellman-Ford）与拓扑排序](exam-14-negative-weights-and-topological-sort)。这里只留三句话应付选型题：
 
 - 做法：把**所有边**整轮松弛，重复 V−1 轮（最短路最多 V−1 条边，V−1 轮后全部收敛）。
 - 第 V 轮若还有边能被松弛 → 存在负权环。

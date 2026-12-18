@@ -40,7 +40,7 @@
 
 ## 期末精华（Final Review）
 
-按课题重组全部考点（L1–L22 中期末范围内内容），并附基于历届考卷（2021–2025，61 道大题）的出题权重分析与重点预测。
+按课题重组全部考点（L1–L23 中期末范围内内容），并附基于历届考卷（2021–2025，61 道大题）的出题权重分析与重点预测。
 
 | 篇 | 主题 | 覆盖课件 |
 | --- | --- | --- |
@@ -58,9 +58,10 @@
 | [精 11 图与遍历 BFS/DFS](/CSC3100-Data-Structures/exam-11-graph-bfs-dfs) | Graph, BFS & DFS | Lecture 19 |
 | [精 12 最小生成树](/CSC3100-Data-Structures/exam-12-mst) | Minimum Spanning Tree | Lecture 20 |
 | [精 13 最短路径](/CSC3100-Data-Structures/exam-13-shortest-paths) | Shortest Paths | Lecture 21、22 |
+| [精 14 负权最短路与拓扑排序](/CSC3100-Data-Structures/exam-14-negative-weights-and-topological-sort) | Bellman-Ford & Topological Sort | Lecture 23 |
 
 > [!NOTE] 范围说明
-> 期末不考的内容（Java basics、memory addressing、red-black trees、optional 标注）在精华笔记里只作一句话带过或不写。
+> 期末不考的内容（Java basics、memory addressing、red-black trees、Lecture 24 的 Java 数据结构、optional 标注）在精华笔记里只作一句话带过或不写。
 
 ::: tip 阅读顺序建议
 每篇笔记开头都有一节「一句话概括本讲在讲什么」，先把上一讲留下了什么、本讲怎么接上交代清楚；各节标题后都标了课件页码（如 `（p.6-11）`），方便对回原课件。文末的「诚实备注」会逐条列出课件笔误、由我补充的内容，以及数值复算的结果。

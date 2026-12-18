@@ -364,6 +364,11 @@ export const courses: CourseEntry[] = [
         group: '期末精华（Final Review）',
       },
       {
+        text: '精 14 负权最短路与拓扑排序（Bellman-Ford & Topological Sort）',
+        file: 'exam-14-negative-weights-and-topological-sort',
+        group: '期末精华（Final Review）',
+      },
+      {
         text: '00 总纲',
         file: 'final-00-overview',
         group: '期末题型大全（Final Question Types）',
