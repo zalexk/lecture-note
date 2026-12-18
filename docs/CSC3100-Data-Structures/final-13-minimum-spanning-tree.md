@@ -17,56 +17,56 @@ title: 13 最小生成树（Minimum Spanning Tree）
 
 代码题只考三段：邻接矩阵转边表、按权排序、并查集判环。23JA 5(3) 把函数签名和「G is an adjacency matrix」都写好了，等于替你定了存图方式；5(4) 的 2 分只问界，但要求写 reason，所以建表、排序、并查集三项代价必须分别交代。
 
-后两种问法考性质，谁重跑算法谁丢分——题目要的是 O(V+E) 与 O(V)，不是 O(E log E)。
+后两种问法考性质，谁重跑算法谁丢分——题目要的是 $O(V+E)$ 与 $O(V)$，不是 $O(E\log E)$。
 
 | 卷面出现形式 | 实际要求 | 通常分值 |
 |---|---|---|
 | `Complete the sequence of edge weights ... Kruskal` | 19 条边按权升序逐条判环，报被收下的 8 个权 | 5 |
 | `... in the order that Prim's algorithm includes them` | 由首项 1 定起点，每轮只在一端在树内的边里选最小 | 5 |
-| `Construct an MST ... implement the core algorithm` | 矩阵转边表、排序、并查集，输出 V−1 条边 | 6 |
-| `tightest bound ... provide the reason` | O(V² + E log E)，三项分别对应建表、排序、并查集 | 2 |
+| `Construct an MST ... implement the core algorithm` | 矩阵转边表、排序、并查集，输出 $V-1$ 条边 | 6 |
+| `tightest bound ... provide the reason` | $O(V^2+E\log E)$，三项分别对应建表、排序、并查集 | 2 |
 | `Show an MST obtained by Kruskal's or Prim's` | 11 点图收 10 条边，总权 44，回代边数 | 5 |
-| `how to use Kruskal to compute the number of connected components` | c = V − 成功 union 次数；不必排序 | 10 |
+| `how to use Kruskal to compute the number of connected components` | $c=V-$成功 union 次数；不必排序 | 10 |
 | `update the MST when ... increased / decreased` | 删树边找最小跨割边；加非树边删环上最大边 | 5+5 |
 
-**与其它章节的接口**：往前，[第 12 章](final-12-graph-basics-and-traversal.md) 的邻接矩阵与邻接表决定你怎么取边，DFS/BFS 用来判断连通、给删边后的两侧标色；Kruskal 的 E log E 直接来自[第 05 章](final-05-comparison-sorting.md)，同权边的先后由 tie 规则决定；并查集的 α(V) 是[第 01 章](final-01-complexity-and-recursion.md) 摊还分析的例子。往后，[第 14 章](final-14-shortest-paths.md) 的 Dijkstra 与 Prim 长得几乎一样——都是每轮取最小——但一个记「到源点的距离」，一个记「到树的边权」，§13.6 会把这条界线划清。
+**与其它章节的接口**：往前，[第 12 章](final-12-graph-basics-and-traversal.md) 的邻接矩阵与邻接表决定你怎么取边，DFS/BFS 用来判断连通、给删边后的两侧标色；Kruskal 的 $E\log E$ 直接来自[第 05 章](final-05-comparison-sorting.md)，同权边的先后由 tie 规则决定；并查集的 $\alpha(V)$ 是[第 01 章](final-01-complexity-and-recursion.md) 摊还分析的例子。往后，[第 14 章](final-14-shortest-paths.md) 的 Dijkstra 与 Prim 长得几乎一样——都是每轮取最小——但一个记「到源点的距离」，一个记「到树的边权」，§13.6 会把这条界线划清。
 
 ## 必备知识
 
 | # | 概念 | 定义 / 公式 | 卷面上怎么用 |
 |---|---|---|---|
-| 1 | 生成树（spanning tree） | 连通、无环、恰有 V−1 条边 | 收满 V−1 条就停；末尾回代 |
+| 1 | 生成树（spanning tree） | 连通、无环、恰有 $V-1$ 条边 | 收满 $V-1$ 条就停；末尾回代 |
 | 2 | 最小生成树（MST） | 边权和最小的生成树 | 求总权、比较两棵树 |
-| 3 | 割（cut） | 把点集分成 S 与 V−S，跨两边的边集记作 δ(S) | Prim 每轮只在 δ(S) 里选 |
-| 4 | 割性质（cut property） | δ(S) 中权最小的边一定属于某棵 MST | 解释 Prim 与 Kruskal 为什么敢贪心 |
+| 3 | 割（cut） | 把点集分成 $S$ 与 $V-S$，跨两边的边集记作 $\delta(S)$ | Prim 每轮只在 $\delta(S)$ 里选 |
+| 4 | 割性质（cut property） | $\delta(S)$ 中权最小的边一定属于某棵 MST | 解释 Prim 与 Kruskal 为什么敢贪心 |
 | 5 | 环性质（cycle property） | 环上严格最大的边不属于任何 MST | 解释非树边减小后删环上最大边 |
 | 6 | 交换论证（exchange argument） | T 加入 e 成环，环上找一条更大的 f 替换，总权不增 | 证明 4、5 两条性质 |
-| 7 | Kruskal | 边按权升序，并查集判环，收 V−1 条 | 19 条边的逐边表 |
+| 7 | Kruskal | 边按权升序，并查集判环，收 $V-1$ 条 | 19 条边的逐边表 |
 | 8 | Prim | 从起点长树，每轮取跨割最小边 | 逐轮候选表 |
-| 9 | 并查集（DSU） | find + union；路径压缩 + 按秩合并，单次摊还 O(α(V)) | 判环、数分量 |
-| 10 | 复杂度 | Kruskal（矩阵）O(V²+E log E)；Prim（数组）O(V²)；Prim（二叉堆）O(E log V) | 5(4) 与 22SP 10 都要写 |
-| 11 | 连通分量 | c = V − 成功 union 次数 = V − 生成森林的边数 | 数分量题 |
+| 9 | 并查集（DSU） | find + union；路径压缩 + 按秩合并，单次摊还 $O(\alpha(V))$ | 判环、数分量 |
+| 10 | 复杂度 | Kruskal（矩阵）$O(V^2+E\log E)$；Prim（数组）$O(V^2)$；Prim（二叉堆）$O(E\log V)$ | 5(4) 与 22SP 10 都要写 |
+| 11 | 连通分量 | $c=V-$成功 union 次数 $=V-$生成森林的边数 | 数分量题 |
 | 12 | 动态 MST | 树边增大：删边 + 最小跨割边；非树边减小：加边 + 删环上最大 | 22SP 10 |
 
-**第一件：MST 不是最短路树。** 给 A–B 1、B–C 1、A–C 1.5。MST 取 AB + BC = 2；以 A 为源的最短路树取 AB + AC = 2.5，因为 A 到 C 直达 1.5 比绕 B 的 2 更短。同一个「每轮选最小」的动作，Prim 选的是「进树最便宜的边」，Dijkstra 选的是「离源点最近的边」。卷面问 MST 就别写 dist 数组。
+**第一件：MST 不是最短路树。** 给 A–B 1、B–C 1、A–C 1.5。MST 取 $AB+BC=2$；以 A 为源的最短路树取 $AB+AC=2.5$，因为 A 到 C 直达 1.5 比绕 B 的 2 更短。同一个「每轮选最小」的动作，Prim 选的是「进树最便宜的边」，Dijkstra 选的是「离源点最近的边」。卷面问 MST 就别写 dist 数组。
 
 **第二件：MST 不一定唯一，但总权唯一。** 只有边权两两不同时 MST 才唯一。22SU 的 19 条边权是 1..19 各一次，所以那题的边集没有争议；H3(3) 的权 3、4、6 各有并列，字母序只决定「收哪几条」，总权 44 不变。
 
-**第三件：稀疏用 Kruskal，稠密用 Prim。** Kruskal 是 O(E log E)，E≈V² 时退化成 O(V² log V)，比 Prim 数组版的 O(V²) 慢；Prim 二叉堆是 O(E log V)，但要配邻接表。卷面给邻接矩阵又没点名算法时，写 Prim 数组版最省事。复杂度要写全：Kruskal 在矩阵上还有 Θ(V²) 的建表。
+**第三件：稀疏用 Kruskal，稠密用 Prim。** Kruskal 是 $O(E\log E)$，$E\approx V^2$ 时退化成 $O(V^2\log V)$，比 Prim 数组版的 $O(V^2)$ 慢；Prim 二叉堆是 $O(E\log V)$，但要配邻接表。卷面给邻接矩阵又没点名算法时，写 Prim 数组版最省事。复杂度要写全：Kruskal 在矩阵上还有 $\Theta(V^2)$ 的建表。
 
 **第四件：「改一条边」不等于「重建」。** 树边权增大，先看它还是不是跨割最小：增大后仍不大于最小跨割边，MST 不动；非树边权减小，先看它是否小于环上最大边：不小于就什么都不做。
 
-> **本章口诀**：割上最小必进树，环上最大必出树；Kruskal 排序加并查集，Prim 长树选跨割；矩阵 Kruskal 别漏 V²。
+> **本章口诀**：割上最小必进树，环上最大必出树；Kruskal 排序加并查集，Prim 长树选跨割；矩阵 Kruskal 别漏 $V^2$。
 
 ## 一条通式与一张归纳表
 
 **通式（做题流程）**：
 
-1. 读图三件事：V、E、是否连通。把边写成 (u, v, w) 三列，无向图每条只写一次（u < v）。
+1. 读图三件事：V、E、是否连通。把边写成 $(u,v,w)$ 三列，无向图每条只写一次（$u\lt v$）。
 2. 选算法：题目点名就照做；没点名，稀疏图用 Kruskal，稠密图或给矩阵用 Prim。
-3. Kruskal：全局按 w 升序（同权按字母序），逐条查两端是否同根；不同根就 union 并收下，同根跳过；收满 V−1 条停。
+3. Kruskal：全局按 w 升序（同权按字母序），逐条查两端是否同根；不同根就 union 并收下，同根跳过；收满 $V-1$ 条停。
 4. Prim：起点入树；每轮列出「一端在树内、一端在树外」的全部边，取最小；把新点并入，重复到 V 个点。
-5. 收尾三查：边数 = V−1；无环（每条加入时两端不同根）；连通（所有点在同一棵树里）。再算总权，最后按「建表 / 排序 / 并查集」三项报复杂度。
+5. 收尾三查：边数 $=V-1$；无环（每条加入时两端不同根）；连通（所有点在同一棵树里）。再算总权，最后按「建表 / 排序 / 并查集」三项报复杂度。
 
 **归纳表（拿到题先对号）**：
 
@@ -74,9 +74,9 @@ title: 13 最小生成树（Minimum Spanning Tree）
 |---|---|---|---|
 | `Complete the sequence ... Kruskal` | 13.1 | 排序 + 判环，报被收下的权 | §13.1 |
 | `... Prim ... sequence` | 13.2 | 起点定，每轮跨割最小 | §13.2 |
-| `implement Kruskal` / `tightest bound` | 13.3 | 边表 + 排序 + DSU；O(V²+E log E) | §13.3 |
-| `Show an MST` / `draw the MST` | 13.4 | 收 10 条边，总权 44，回代 V−1 | §13.4 |
-| `number of connected components` | 13.5 | c = V − union 次数 | §13.5 |
+| `implement Kruskal` / `tightest bound` | 13.3 | 边表 + 排序 + DSU；$O(V^2+E\log E)$ | §13.3 |
+| `Show an MST` / `draw the MST` | 13.4 | 收 10 条边，总权 44，回代 $V-1$ | §13.4 |
+| `number of connected components` | 13.5 | $c=V-\text{union}$ 次数 | §13.5 |
 | `weight increased / decreased ... update` | 13.6 | 删边找跨割最小 / 加边删环上最大 | §13.6 |
 
 ## 题型 13.1 Kruskal 的逐边序列：把 19 条边排一次队
@@ -116,7 +116,7 @@ ______, ______, ______, ______
 2. 并查集初值 9 个单点集：{A}{B}{C}{D}{E}{F}{G}{H}{I}，计数器 `used = 0`。
 3. 从权 1 开始逐条扫。每条只做两个 find：同根就成环跳过；不同根就 union、`used++`，把这条权写进答案。
 4. 边扫边记「合并后的集合」，这是检查有没有判错环的唯一依据。集合只记「哪几个点在一块」，不必画树。
-5. 收到 `used = 8`（= 9−1）时答案已满；本题把 19 条边扫完，最后几条正好演示「全成环」。
+5. 收到 `used = 8`（$=9-1$）时答案已满；本题把 19 条边扫完，最后几条正好演示「全成环」。
 
 | 权 | 边 | 动作 | 合并后的集合 |
 |---|---|---|---|
@@ -140,7 +140,7 @@ ______, ______, ______, ______
 | 18 | A–D | 跳过（同根） | 不变 |
 | 19 | B–D | 跳过（同根） | 不变 |
 
-6. 写答案行：`1, 2, 3, 4, 5, 8, 11, 15`。首项与题面给的 1 一致；总权 1+2+3+4+5+8+11+15 = 49，写在旁边当校验。
+6. 写答案行：$1, 2, 3, 4, 5, 8, 11, 15$。首项与题面给的 1 一致；总权 $1+2+3+4+5+8+11+15=49$，写在旁边当校验。
 
 ### 答案复盘
 
@@ -163,7 +163,7 @@ ______, ______, ______, ______
 
 - 不给首项 1 → 答案不变，仍从权 1 开始；首项只是提示。
 - 问「依次加入的边」而不是权 → 写 F–A, I–H, E–C, G–I, F–I, H–C, B–E, F–D，权放括号里。
-- 图不连通 → 收不满 V−1 条，得到最小生成森林，答案要写 `minimum spanning forest` 并给出分量数。
+- 图不连通 → 收不满 $V-1$ 条，得到最小生成森林，答案要写 `minimum spanning forest` 并给出分量数。
 
 ## 题型 13.2 Prim 的逐轮序列：每轮只在一端在树内的边里选
 
@@ -211,7 +211,7 @@ ______, ______, ______, ______
 |---|---|---|
 | 第 2 项 5（F–I）而不是 2（I–H） | I、H 都还在树外，I–H 不是跨割边，不能选 | 只盯「剩下的最小权」会把 2 提前；候选必须一端在树内 |
 | 第 3 项 2（I–H） | I 已进树、H 在外，I–H 这时才是跨割边 | 同一条边在不同轮次身份不同，候选集每轮重算 |
-| 第 5 项 8（H–C） | 树 {F,A,I,H,G} 的跨割边里 HC8 < HE9 < AC10 | 不能把「与树相邻的点」全并进来再选，必须逐边比权 |
+| 第 5 项 8（H–C） | 树 {F,A,I,H,G} 的跨割边里 $HC8\lt HE9\lt AC10$ | 不能把「与树相邻的点」全并进来再选，必须逐边比权 |
 | 总权 49 = 13.1 的 49 | MST 总权与算法无关 | 两次结果不同必有一错，这是最便宜的自检 |
 
 > **验证**：`_final_work/verify/ch11-14-graph.py` 的 `prim(N9, E9, "F")` 复算得 1,5,2,4,8,3,11,15、总权 49；A 起的手算结果相同（树集合同为 {F,A}）。
@@ -226,7 +226,7 @@ ______, ______, ______, ______
 
 - 起点改成 C → 首项变 3（C–E），整条序列重排；这正说明「Prim 的序列依赖起点，总权不依赖」。
 - 问「每轮候选边」而不是只报权 → 按上表四列写全，这是 5 分里最容易拿的过程分。
-- 图改成邻接矩阵 → 候选边靠扫矩阵一行得到，复杂度 O(V²)，口径见 13.3。
+- 图改成邻接矩阵 → 候选边靠扫矩阵一行得到，复杂度 $O(V^2)$，口径见 13.3。
 
 ## 题型 13.3 Kruskal 的核心代码与复杂度：矩阵转边表，排序，并查集
 
@@ -281,14 +281,14 @@ void KruskalMST(int[][] G, int N) {
 int find(int[] p, int x) { return p[x] == x ? x : (p[x] = find(p, p[x])); }
 ```
 
-**Answer (4): O(V² + E log E).** Building the edge list scans the whole adjacency matrix, Θ(V²); sorting E edges costs O(E log E); the disjoint-set work is O(E α(V)), absorbed by O(E log E). The V² term dominates on sparse graphs and the E log E term on dense ones, so neither can be dropped.
+**Answer (4): $O(V^2+E\log E)$.** Building the edge list scans the whole adjacency matrix, $\Theta(V^2)$; sorting E edges costs $O(E\log E)$; the disjoint-set work is $O(E\alpha(V))$, absorbed by $O(E\log E)$. The $V^2$ term dominates on sparse graphs and the $E\log E$ term on dense ones, so neither can be dropped.
 
 ### 解题步骤
 
-1. 先解决「矩阵里哪些是边」：只扫上三角 `v > u`，`G[u][v]` 非 0 且不是 INF 就是一条边，存成 `{w, u, v}`；无向图每条边只存一次。
-2. 排序：`es.sort` 按 w 升序。Java 对基本类型用双轴快排，O(E log E)。
+1. 先解决「矩阵里哪些是边」：只扫上三角 $v\gt u$，`G[u][v]` 非 0 且不是 INF 就是一条边，存成 `{w, u, v}`；无向图每条边只存一次。
+2. 排序：`es.sort` 按 w 升序。Java 对基本类型用双轴快排，$O(E\log E)$。
 3. 并查集：`p[i] = i` 初始化，`find` 带路径压缩，union 直接把一个根挂到另一个根上。
-4. 扫描：同根跳过；不同根合并、`used++`；`used == N−1` 立即 break。
+4. 扫描：同根跳过；不同根合并、`used++`；$\text{used}=N-1$ 立即 break。
 5. 拿图 13-2 验收。10 条边按权升序：AC1、BD2、CD2、EG2、DE3、DF4、BE5、AB6、EF6、FG8。
 
 | 权 | 边 | 两端是否同根 | 动作 | 合并后 |
@@ -304,35 +304,35 @@ int find(int[] p, int x) { return p[x] == x ? x : (p[x] = find(p, p[x])); }
 | 6 | E–F | 同根 | 跳过 | 不变 |
 | 8 | F–G | 同根 | 跳过 | 不变 |
 
-6. 收 6 条边（= 7−1），总权 1+2+2+2+3+4 = 14。回代：6 条边、7 个点、连通、无环，是树；每条都是当时的跨割最小边，是 MST。
-7. 复杂度分三段写：建表 Θ(V²) + 排序 O(E log E) + 并查集 O(E α(V))，收成 O(V² + E log E)，最后点明两个项各自在什么图上主导。
+6. 收 6 条边（$=7-1$），总权 $1+2+2+2+3+4=14$。回代：6 条边、7 个点、连通、无环，是树；每条都是当时的跨割最小边，是 MST。
+7. 复杂度分三段写：建表 $\Theta(V^2)$ + 排序 $O(E\log E)$ + 并查集 $O(E\alpha(V))$，收成 $O(V^2+E\log E)$，最后点明两个项各自在什么图上主导。
 
 ### 答案复盘
 
 | 答案里的这一行 | 背后的规则 | 为什么不用别的方法 |
 |---|---|---|
-| `for (v = u+1; ...)` | 无向图每条边在矩阵里出现两次 | 全矩阵扫会得到 2E 条边，排序白做一倍 |
-| `G[u][v] > 0 && < INF` | 矩阵用 0 或 INF 表示「无边」 | 把 0 当权会引入 N² 条假边 |
-| `if (ru == rv) continue` | 两端同根 ⇔ 加入成环 | 不能用「点是否已访问」判环：树连通，但收边时不必经过所有点 |
-| `if (used == N-1) break` | 生成树恰有 V−1 条边 | 收满后继续会收进环边，边数超过 V−1 |
-| `O(V² + E log E)` | 建表 Θ(V²)、排序 O(E log E)、DSU O(E α(V)) | 只写 O(E log E) 在稀疏图上不是紧界；只写 O(V²) 在稠密图上漏了排序 |
+| `for (v = u+1; ...)` | 无向图每条边在矩阵里出现两次 | 全矩阵扫会得到 $2E$ 条边，排序白做一倍 |
+| `G[u][v] > 0 && < INF` | 矩阵用 0 或 INF 表示「无边」 | 把 0 当权会引入 $N^2$ 条假边 |
+| `if (ru == rv) continue` | 两端同根 $\Leftrightarrow$ 加入成环 | 不能用「点是否已访问」判环：树连通，但收边时不必经过所有点 |
+| `if (used == N-1) break` | 生成树恰有 $V-1$ 条边 | 收满后继续会收进环边，边数超过 $V-1$ |
+| $O(V^2+E\log E)$ | 建表 $\Theta(V^2)$、排序 $O(E\log E)$、DSU $O(E\alpha(V))$ | 只写 $O(E\log E)$ 在稀疏图上不是紧界；只写 $O(V^2)$ 在稠密图上漏了排序 |
 
-> **验证**：按图 13-2 的 10 条边逐行代入上表，收 6 条、总权 14；6 = 7−1，Σ = 1+2+2+2+3+4 = 14。并查集逻辑与 `_final_work/verify/ch11-14-graph.py` 的 `kruskal()` 相同。
+> **验证**：按图 13-2 的 10 条边逐行代入上表，收 6 条、总权 14；$6=7-1$，$\Sigma=1+2+2+2+3+4=14$。并查集逻辑与 `_final_work/verify/ch11-14-graph.py` 的 `kruskal()` 相同。
 
 ### 易错点
 
 1. 用 `G[u][v] != 0` 判边，但矩阵用 `INF` 表示无边 → 把 INF 当权，排序后第一条就是它。
-2. 只写排序不写判环，或判环用 `visited[]` → 收到环边，边数超过 V−1。
-3. 复杂度只写 O(E log E)。题目明说 tightest，且给的是邻接矩阵；不写 V² 项要扣分。
-4. 忘记 `used == N−1` 的终止条件 → 输出里混进成环边；图不连通时还会多收。
+2. 只写排序不写判环，或判环用 `visited[]` → 收到环边，边数超过 $V-1$。
+3. 复杂度只写 $O(E\log E)$。题目明说 tightest，且给的是邻接矩阵；不写 $V^2$ 项要扣分。
+4. 忘记 $\text{used}=N-1$ 的终止条件 → 输出里混进成环边；图不连通时还会多收。
 
 ### 变体
 
-- 给邻接表而不是矩阵 → 建表变 O(V+E)，总复杂度 O(E log E)，V² 项消失。这是「矩阵 vs 表」的常考点。
+- 给邻接表而不是矩阵 → 建表变 $O(V+E)$，总复杂度 $O(E\log E)$，$V^2$ 项消失。这是「矩阵 vs 表」的常考点。
 - 要求输出总权而不是边 → 累加 `e[0]`，其余不变。
-- 要求最小生成森林 → 去掉 break，扫完所有边，输出 `used` 条边与 `N−used` 个分量。
+- 要求最小生成森林 → 去掉 break，扫完所有边，输出 `used` 条边与 $N-\text{used}$ 个分量。
 
-## 题型 13.4 一张图直接求 MST：收满 V−1 条就停
+## 题型 13.4 一张图直接求 MST：收满 $V-1$ 条就停
 
 ### 识别特征
 
@@ -369,7 +369,7 @@ The total weight is **44**. There are 10 selected edges for 11 vertices; they co
 2. 逐条并，边并边记块：GI → {G,I}；AB → {A,B}；CF → {C,F}；DE → {D,E}。权 3 的三条互不相连，全收。
 3. AC 把 {A,B} 与 {C,F} 并成 {A,B,C,F}；EG 把 {D,E} 与 {G,I} 并成 {D,E,G,I}。
 4. BD 把两个 4 点块并成 8 点块；DH 挂 H（9 点）；IJ 挂 J（10 点）；FK 挂 K（11 点）。
-5. 收满 10 条停。回代：10 = 11−1；每个点都在；每条加入时两端不同块，故无环。总权 2+3+3+3+4+4+6+6+6+7 = 44。
+5. 收满 10 条停。回代：$10=11-1$；每个点都在；每条加入时两端不同块，故无环。总权 $2+3+3+3+4+4+6+6+6+7=44$。
 
 | 加入序 | 边 | 权 | 合并后的块 |
 |---|---|---|---|
@@ -391,23 +391,23 @@ The total weight is **44**. There are 10 selected edges for 11 vertices; they co
 | 权 3 的三条 AB、CF、DE 全收 | 三条分属三个不同分量，互不成环 | 不能「同权只收一条」；同权边只要不连成环就可以都收 |
 | 权 4 的 AC 与 EG 都收 | AC 连接两个 2 点块，EG 连接两个 2 点块，仍不成环 | 判环看两端是否同块，不看权是否重复 |
 | 权 6 的 BD、DH、IJ 全收 | BD 并两个 4 点块；DH、IJ 各挂一个孤点 | 收满前每条都要判，不能因为「快满了」就跳过 |
-| 10 条边 / 11 个点 | 生成树边数 = V−1 | 只报总权不报边数，无法证明是树 |
+| 10 条边 / 11 个点 | 生成树边数 $=V-1$ | 只报总权不报边数，无法证明是树 |
 
-> **验证**：官方解答照录（边集、总权、10 = 11−1）；再按上表逐条回代合并块，每条加入时两端不同块，故无环。
+> **验证**：官方解答照录（边集、总权、$10=11-1$）；再按上表逐条回代合并块，每条加入时两端不同块，故无环。
 
 ### 易错点
 
 1. 看到权 3 有三条就只收一条 → 少边，最后凑不满 10 条。
-2. 同权时按图上的上下位置选，而不是字母序 → 与官方答案不一致。同权一律字母序：AB < CF < DE。
+2. 同权时按图上的上下位置选，而不是字母序 → 与官方答案不一致。同权一律字母序：$AB\lt CF\lt DE$。
 3. 只画树不写总权 → 题目明写 `total weight`，边集对了也要把 44 写出来。
 
 ### 变体
 
 - 要求「用 Prim，从 A 出发」→ 边集可能换成同权的另一组，总权 44；每轮跨割边要写出来。
-- 图不连通 → 只能求最小生成森林，边数 = V − c，答案说明每个分量各一棵。
+- 图不连通 → 只能求最小生成森林，边数 $=V-c$，答案说明每个分量各一棵。
 - 只问总权 → 44；过程仍要简述，否则 5 分只拿 1 分。
 
-## 题型 13.5 用 Kruskal 数连通分量：c = V − 成功 union 的次数
+## 题型 13.5 用 Kruskal 数连通分量：$c=V-$成功 union 的次数
 
 ### 识别特征
 
@@ -436,48 +436,48 @@ components in an undirected graph.
 
 > 22SU 无官方答案；H 8 为同题，官方解答如下（PDF p41，摘录关键句）。
 
-> Initialize one disjoint set for every vertex, including isolated vertices, and a component counter c = |V|. Process the graph’s edges as in Kruskal’s algorithm. Whenever an edge joins two different sets, union the sets and decrement c. If both endpoints already belong to the same set, leave the counter unchanged. … Thus the final counter is exactly the number of connected components. Equivalently, c = |V| − |F|, where F is the accepted spanning forest. The illustrated graph gives 3.
+> Initialize one disjoint set for every vertex, including isolated vertices, and a component counter $c=\lvert V\rvert$. Process the graph’s edges as in Kruskal’s algorithm. Whenever an edge joins two different sets, union the sets and decrement c. If both endpoints already belong to the same set, leave the counter unchanged. … Thus the final counter is exactly the number of connected components. Equivalently, $c=\lvert V\rvert-\lvert F\rvert$, where F is the accepted spanning forest. The illustrated graph gives 3.
 >
-> Edge-weight sorting is unnecessary if the only goal is counting components… With sorting, standard Kruskal costs O(E log E + (V + E)α(V)) time; without sorting, disjoint-set processing costs O((V + E)α(V)), using O(V) auxiliary storage.
+> Edge-weight sorting is unnecessary if the only goal is counting components… With sorting, standard Kruskal costs $O(E\log E+(V+E)\alpha(V))$ time; without sorting, disjoint-set processing costs $O((V+E)\alpha(V))$, using $O(V)$ auxiliary storage.
 
 ### 解题步骤
 
 1. 初始化：`p[i] = i`，`c = N`。每个点各自一个分量，孤立点也要建集合。
 2. 扫边（顺序任意）：`ru = find(u)`，`rv = find(v)`。
 3. 若 `ru != rv`：`p[ru] = rv`，`c--`。若相等：什么都不做，这条边落在环上。
-4. 扫完全部 E 条边，`c` 就是分量数。等价写法：`c = N − 成功 union 的次数`。
-5. 复杂度：排序版 O(E log E + (V+E)α(V))；只数个数就不排序，O((V+E)α(V))，空间 O(V)。
-6. 用图 13-3 验：三个分量内部各自并到只剩一个集合，块与块之间没有边可并，最后 c = 3。
+4. 扫完全部 E 条边，`c` 就是分量数。等价写法：$c=N-$成功 union 的次数。
+5. 复杂度：排序版 $O(E\log E+(V+E)\alpha(V))$；只数个数就不排序，$O((V+E)\alpha(V))$，空间 $O(V)$。
+6. 用图 13-3 验：三个分量内部各自并到只剩一个集合，块与块之间没有边可并，最后 $c=3$。
 
 ### 答案复盘
 
 | 答案里的这一行 | 背后的规则 | 为什么不用别的方法 |
 |---|---|---|
-| 从 `c = V` 起（V 是顶点数） | 每个点先自成一个分量，孤立点也是分量 | 只给「出现在边里的点」建集合，会漏掉孤立点 |
-| 每次成功 union 才 `c--` | 一条边连接两个不同分量 ⇔ 分量数减一 | 数边数 E 不行：环上的边不减少分量 |
+| 从 $c=V$ 起（V 是顶点数） | 每个点先自成一个分量，孤立点也是分量 | 只给「出现在边里的点」建集合，会漏掉孤立点 |
+| 每次成功 union 才 `c--` | 一条边连接两个不同分量 $\Leftrightarrow$ 分量数减一 | 数边数 E 不行：环上的边不减少分量 |
 | 不需要排序 | 分量的划分与「先并哪条」无关，union 可交换 | Kruskal 求 MST 必须排序，数分量不必 |
-| `c = V − 森林边数` | 接受的边构成生成森林，森林边数恰为 V − c | BFS/DFS 也能数，但题要求 Kruskal，答并查集才切题 |
+| $c=V-$森林边数 | 接受的边构成生成森林，森林边数恰为 $V-c$ | BFS/DFS 也能数，但题要求 Kruskal，答并查集才切题 |
 
-> **验证**：`_final_work/verify/ch11-14-graph.py` 的 `kruskal()` 用同一套 union 计数逻辑（`used` 即成功 union 次数，V − used 即分量数）；图 13-3 按定义数得 3，与 H 卷官方解答一致。
+> **验证**：`_final_work/verify/ch11-14-graph.py` 的 `kruskal()` 用同一套 union 计数逻辑（`used` 即成功 union 次数，$V-\text{used}$ 即分量数）；图 13-3 按定义数得 3，与 H 卷官方解答一致。
 
 ### 易错点
 
-1. 用 `c = V − E` 数分量 → 只对森林成立；有环时 E 含环边，c 会算少。
+1. 用 $c=V-E$ 数分量 → 只对森林成立；有环时 E 含环边，c 会算少。
 2. 忘记孤立点 → 初始化只给边表里出现过的点建集合，c 少算。
-3. 中途 break（收满 V−1 条就停）→ 那是求 MST 的终止条件；数分量必须扫完所有边。
+3. 中途 break（收满 $V-1$ 条就停）→ 那是求 MST 的终止条件；数分量必须扫完所有边。
 
 ### 变体
 
 - 问「图是否连通」→ `c == 1`；问「有几个分量」→ 输出 c。
-- 问「每个分量有哪些点」→ 扫完后按根分组，O(V)。
-- 问「加一条边后分量数」→ 两端不同分量则 c−1，否则不变。
+- 问「每个分量有哪些点」→ 扫完后按根分组，$O(V)$。
+- 问「加一条边后分量数」→ 两端不同分量则 $c-1$，否则不变。
 
 ## 题型 13.6 动态维护 MST：改一条边，不重建
 
 ### 识别特征
 
 - 题干是 `You are given ... the list of edges in its MST. Describe an efficient algorithm for updating the MST`，并给两个操作：树边权增大、非树边权减小。
-- 明说 `common graph operations (e.g., DFS, BFS, finding a cycle, etc.) are available`，所以只写思路 + 复杂度，不写代码。采分点：两个操作各一条性质（割 / 环）+ 两个复杂度（O(V+E) 与 O(V)）。
+- 明说 `common graph operations (e.g., DFS, BFS, finding a cycle, etc.) are available`，所以只写思路 + 复杂度，不写代码。采分点：两个操作各一条性质（割 / 环）+ 两个复杂度（$O(V+E)$ 与 $O(V)$）。
 
 ### 原题
 
@@ -503,39 +503,39 @@ time of your algorithm as a function of V and/or E.
 
 > 本题无官方答案，答案为按定义自推，建议对照笔记复核。
 
-**(1)** Let e be the tree edge whose weight increased. Delete e from T; T splits into two trees T₁ and T₂. Find the minimum-weight edge e′ crossing the cut (T₁, T₂) among all edges other than e. If w(e′) < w(e), replace e by e′; otherwise keep e. Correctness: T − e is a minimum spanning forest of the two sides, and every spanning tree must cross the cut at least once, so the cheapest crossing edge is safe by the cut property. Time: O(V + E) — one DFS/BFS from an endpoint of e (without using e) marks the two sides in O(V + E), then one scan of all edges finds the minimum crossing edge in O(E).
+**(1)** Let $e$ be the tree edge whose weight increased. Delete $e$ from $T$; $T$ splits into two trees $T_1$ and $T_2$. Find the minimum-weight edge $e'$ crossing the cut $(T_1,T_2)$ among all edges other than $e$. If $w(e')\lt w(e)$, replace $e$ by $e'$; otherwise keep $e$. Correctness: $T-e$ is a minimum spanning forest of the two sides, and every spanning tree must cross the cut at least once, so the cheapest crossing edge is safe by the cut property. Time: $O(V+E)$ — one DFS/BFS from an endpoint of $e$ (without using $e$) marks the two sides in $O(V+E)$, then one scan of all edges finds the minimum crossing edge in $O(E)$.
 
-**(2)** Let e = (u, v) be the non-tree edge whose weight decreased. Add e to T; this creates the unique cycle made of e plus the tree path from u to v. Find the maximum-weight edge f on that path. If w(f) > w(e), replace f by e; otherwise keep T. Correctness: by the cycle property, the heaviest edge on a cycle is in no MST when strictly heaviest, so the exchange does not increase the total weight. Time: O(V) — find the u–v path in the tree by DFS/BFS and take its maximum, both O(V).
+**(2)** Let $e=(u,v)$ be the non-tree edge whose weight decreased. Add $e$ to $T$; this creates the unique cycle made of $e$ plus the tree path from $u$ to $v$. Find the maximum-weight edge $f$ on that path. If $w(f)\gt w(e)$, replace $f$ by $e$; otherwise keep $T$. Correctness: by the cycle property, the heaviest edge on a cycle is in no MST when strictly heaviest, so the exchange does not increase the total weight. Time: $O(V)$ — find the $u$–$v$ path in the tree by DFS/BFS and take its maximum, both $O(V)$.
 
 ### 解题步骤
 
 **(1) 树边 e 增大**
 
-1. 从 T 删 e，得到两棵子树。从 e 的一个端点出发、不走 e 做 DFS/BFS，能到的点染成 S 色，其余为 V−S。
-2. 扫所有边（除 e），只保留一端在 S、一端在 V−S 的，取权最小的 e′。
-3. 比较：`w(e′) < w(e)` 就换成 T − e + e′；否则 T 不变。一条跨割边都没有 → 图不连通，原图没有生成树。
-4. 复杂度：染色 O(V+E) + 扫边 O(E) = O(V+E)；邻接矩阵则 O(V²)。
+1. 从 T 删 e，得到两棵子树。从 e 的一个端点出发、不走 e 做 DFS/BFS，能到的点染成 S 色，其余为 $V-S$。
+2. 扫所有边（除 e），只保留一端在 S、一端在 $V-S$ 的，取权最小的 $e'$。
+3. 比较：$w(e')\lt w(e)$ 就换成 $T-e+e'$；否则 T 不变。一条跨割边都没有 → 图不连通，原图没有生成树。
+4. 复杂度：染色 $O(V+E)$ + 扫边 $O(E)$ = $O(V+E)$；邻接矩阵则 $O(V^2)$。
 
 **(2) 非树边 e 减小**
 
 1. 在 T 上找 u 到 v 的路径（T 是树，路径唯一）：从 u 做 DFS 到 v，记录路径。
-2. 取路径上权最大的边 f；`w(e) < w(f)` 就换成 T + e − f，否则 T 不变。
-3. 复杂度：DFS 找路径 O(V)，找最大 O(V)，合计 O(V)。
+2. 取路径上权最大的边 f；$w(e)\lt w(f)$ 就换成 $T+e-f$，否则 T 不变。
+3. 复杂度：DFS 找路径 $O(V)$，找最大 $O(V)$，合计 $O(V)$。
 
-**在图 13-2 上代两组数。** 取 T = {AC1, BD2, CD2, EG2, DE3, DF4}，总权 14。
+**在图 13-2 上代两组数。** 取 $T=\{AC1,BD2,CD2,EG2,DE3,DF4\}$，总权 14。
 
-- (1) DE 从 3 增到 10：删 DE 后两侧为 {A,B,C,D,F} 与 {E,G}；跨割边只有 BE5、EF6，最小 BE5；5 < 10，换成 BE，新总权 14−3+5 = 16。
-- (1′) DE 只增到 3.5：跨割边里最小的就是 DE 自己（3.5 < BE5），不换，MST 仍是 14。这一问最能区分「会算」和「会判断」。
-- (2) BE 从 5 减到 0.5：加 BE 成环 B–D–E–B，环上 BD2、DE3、BE0.5，最大 DE3；0.5 < 3，删 DE，新总权 14−3+0.5 = 11.5。
+- (1) DE 从 3 增到 10：删 DE 后两侧为 {A,B,C,D,F} 与 {E,G}；跨割边只有 BE5、EF6，最小 BE5；$5\lt 10$，换成 BE，新总权 $14-3+5=16$。
+- (1′) DE 只增到 3.5：跨割边里最小的就是 DE 自己（$3.5\lt BE5$），不换，MST 仍是 14。这一问最能区分「会算」和「会判断」。
+- (2) BE 从 5 减到 0.5：加 BE 成环 B–D–E–B，环上 BD2、DE3、BE0.5，最大 DE3；$0.5\lt 3$，删 DE，新总权 $14-3+0.5=11.5$。
 
 ### 答案复盘
 
 | 答案里的这一行 | 背后的规则 | 为什么不用别的方法 |
 |---|---|---|
-| 删 e 后恰好两棵子树 | 树删一条边必断开，且只有两个分量 | 不能「删了再跑一次 Kruskal」，那是 O(E log E) 重建 |
+| 删 e 后恰好两棵子树 | 树删一条边必断开，且只有两个分量 | 不能「删了再跑一次 Kruskal」，那是 $O(E\log E)$ 重建 |
 | 替代边必须跨割，且取最小 | 新树要连通两侧；割性质说跨割最小边属于某棵 MST | 在剩下的树边里找「次小」找不到；取任意跨割边可能不是最小 |
-| 加 e 后唯一环，删环上最大边 | 树 + 一条非树边 ⇒ 恰一个环；环性质说严格最大边不在 MST | 删环上任意边会留下更大的边，总权不是最小 |
-| O(V+E) / O(V) | 一次染色 + 一次扫边 / 一次树内 DFS | 重建是 O(E log E)，题目要的是 update |
+| 加 e 后唯一环，删环上最大边 | 树 + 一条非树边 $\Rightarrow$ 恰一个环；环性质说严格最大边不在 MST | 删环上任意边会留下更大的边，总权不是最小 |
+| $O(V+E)$ / $O(V)$ | 一次染色 + 一次扫边 / 一次树内 DFS | 重建是 $O(E\log E)$，题目要的是 update |
 
 > **验证**：在图 13-2 上代入两组数：DE 3→10 换 BE5，总权 14→16；BE 5→0.5 换 DE3，总权 14→11.5。换后仍是 6 条边、7 个点、连通。
 
@@ -544,10 +544,10 @@ time of your algorithm as a function of V and/or E.
 1. 树边增大后直接在原树里找「权第二小」的边替换 → 替代边必须跨割，树内边不跨割。
 2. 不判断「是否需要换」：DE 增到 3.5 时跨割最小仍是它自己，MST 不变。题目问 update，不是「一定要换」。
 3. 非树边减小后删环上任意边 → 必须删最大边，删错总权变大。
-4. 复杂度写成 O(E log E)（重建）或 O(V²)（矩阵）→ 题目给邻接表，答案是 O(V+E) 与 O(V)。
+4. 复杂度写成 $O(E\log E)$（重建）或 $O(V^2)$（矩阵）→ 题目给邻接表，答案是 $O(V+E)$ 与 $O(V)$。
 
 ### 变体
 
-- 加一条新边 → 同 (2)：加边成环，删环上最大，O(V)。
-- 删一条边 → 树边同 (1)（先删再找跨割最小）；非树边 MST 不变，O(1)。
+- 加一条新边 → 同 (2)：加边成环，删环上最大，$O(V)$。
+- 删一条边 → 树边同 (1)（先删再找跨割最小）；非树边 MST 不变，$O(1)$。
 - 同时改多条边 → 逐条更新可能失效（一条边的替换会改变另一条的环或割），要么重跑，要么用动态树（超出本课）。

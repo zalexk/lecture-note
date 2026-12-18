@@ -23,11 +23,11 @@ title: 04 栈与队列（Stack and Queue）
 |---|---|---|
 | 「which pop order is impossible」 | 用栈模拟 push/pop，或查 312 模式 | 2–3 |
 | 「front / rear」「circular queue」 | 取模、空/满判定、元素个数 | 2–3 |
-| 判断题「each individual push O(1)」 | 区分最坏与摊销 | 2 |
+| 判断题「each individual push $O(1)$」 | 区分最坏与摊销 | 2 |
 | 「design two stacks in one array」 | 相向增长 + 满条件 + 五个方法 | 15 |
 | 「evaluate 545*+5/」 | 遇数入栈，遇符弹两个 | 15 |
 | 「reverse Q 三种方式」 | 栈 / 队列 / 递归，三套复杂度 | 15 |
-| 「two queues implement a stack」 | 搬 k−1 个再交换引用 | 20 |
+| 「two queues implement a stack」 | 搬 $k-1$ 个再交换引用 | 20 |
 | 「print each word reversed」 | 按词入栈、遇空格弹出 | 10 |
 **与其它章节的接口**：栈与队列的链表实现直接复用 [第 03 章](final-03-linked-lists.md) 的头插与删头；共享数组的下标运算依赖 [第 02 章](final-02-arrays-and-memory-layout.md) 的 0-based 地址；摊销分析的语言来自 [第 01 章](final-01-complexity-and-recursion.md)。往后，[第 08 章](final-08-tree-and-binary-tree.md) 的三种遍历、[第 12 章](final-12-graph-basics-and-traversal.md) 的 DFS/BFS 都要回来用这一章的栈与队列。
 
@@ -65,7 +65,7 @@ title: 04 栈与队列（Stack and Queue）
 | State the major difference between a stack and a queue | 04.1 | LIFO + 一端 vs FIFO + 两端 | §04.1 |
 | front = 7, rear = 3, at which index is the next element inserted | 04.2 | 先定 rear 含义，再 `(rear+1) % n` | §04.2 |
 | drawbacks of an array-based linear queue | 04.2 | 固定容量 + 假溢出 + 搬移 $O(n)$ | §04.2 |
-| each individual push/pop in O(1) | 04.3 | individual 问最坏，扩容只有摊销 | §04.3 |
+| each individual push/pop in $O(1)$ | 04.3 | individual 问最坏，扩容只有摊销 | §04.3 |
 | which pop order is impossible | 04.4 | 贪心模拟，或查 312 模式 | §04.4 |
 | design two stacks in one array A[1..n] | 04.5 | 相向增长，满在 `top1+1 == top2` | §04.5 |
 | INCORRECT pseudocode for balanced parentheses | 04.6 | 结束时栈必须为空 | §04.6 |
@@ -165,7 +165,7 @@ title: 04 栈与队列（Stack and Queue）
 
 > **来源**：B1(8)（3 分，p12）；G1(7)（3 分，p31）
 
-(8) In a zero-based circular queue, front points to the first element and rear to the last. Which condition can specify that the queue is empty? A. front = rear = −1 B. front = rear = 0 C. front = rear + 1 D. None of the above.
+(8) In a zero-based circular queue, front points to the first element and rear to the last. Which condition can specify that the queue is empty? A. $front = rear = -1$ B. $front = rear = 0$ C. $front = rear + 1$ D. None of the above.
 
 (7) A circular queue uses a zero-based array of size 10. Its front is 7 and rear is 3. At which index is the next element inserted? A. 2 B. 4 C. 6 D. 8
 
@@ -188,17 +188,17 @@ F():
 
 ### 官方答案
 
-(8) **A.** The reserved sentinel state front = rear = −1 can represent emptiness; equal nonnegative indices can represent a one-element queue when both pointers identify elements.
+(8) **A.** The reserved sentinel state $front = rear = -1$ can represent emptiness; equal nonnegative indices can represent a one-element queue when both pointers identify elements.
 
 (7) **B.** Under the convention that rear points to the last occupied slot, insert at `(rear + 1) mod 10 = 4`.
 
-(c) A fixed array has a capacity limit. In a noncircular linear queue, the rear can reach the array end while freed positions remain at the front, causing wasted space or “false overflow.” Reclaiming that space by shifting elements costs O(n). A circular queue avoids that waste; a resizable array can grow, with occasional copying costs.
+(c) A fixed array has a capacity limit. In a noncircular linear queue, the rear can reach the array end while freed positions remain at the front, causing wasted space or “false overflow.” Reclaiming that space by shifting elements costs $O(n)$. A circular queue avoids that waste; a resizable array can grow, with occasional copying costs.
 
 **Answer.** 1 2 3 4 5 6 7 8 9 10. Queue q1 stores 1, 3, 5, 7, 9 and q2 stores 2, 4, 6, 8, 10. Alternating FIFO removals interleave them into ascending order.
 
 ### 解题步骤
 
-**B1(8)**：−1 不是合法下标，所以 `front = rear = −1` 只能是人设的空队哨兵；B、C 在「两指针都指元素」的约定下分别是「1 个元素」与「满」。选 A。
+**B1(8)**：$-1$ 不是合法下标，所以 $front = rear = -1$ 只能是人设的空队哨兵；B、C 在「两指针都指元素」的约定下分别是「1 个元素」与「满」。选 A。
 
 **G1(7)**：若 rear 指「下一个空位」，答案应是 3，选项里没有 → 本题 rear 指「最后一个元素」，下一空位 $= (3+1) \bmod 10 = 4$。验算元素个数 $(3-7+1+10) \bmod 10 = 7$。
 
@@ -219,7 +219,7 @@ F():
 
 | 答案里的这一行 | 背后的规则 | 为什么不用别的方法 |
 |---|---|---|
-| `front = rear = −1` 表示空 | 空队要用不与「1 个元素」冲突的编码 | 不能用 `front == rear`，两指针都指元素时也相等 |
+| $front = rear = -1$ 表示空 | 空队要用不与「1 个元素」冲突的编码 | 不能用 `front == rear`，两指针都指元素时也相等 |
 | `(rear + 1) mod 10 = 4` | 循环队列下标取模 | 不能写 `rear + 1` 就完事，9 之后必须回到 0 |
 | 假溢出 | rear 到顶而 front 前仍有空位 | 不能用「数组没满就没溢出」判断 |
 > **验证**：`_final_work/verify/ch04-stack-queue.py` 第 8、9 节——两队列输出 1…10；两种 rear 约定下只有 4 落在选项里；元素个数公式算出 7。
@@ -242,7 +242,7 @@ F():
 ### 识别特征
 
 - 出现 `overflow` / `underflow` / `capacity`，或 True/False 里的 `each individual push/pop`。
-- 见到 `linear array` 与 `O(1)` 同现，就是在考「最坏 $O(1)$ 还是摊销 $O(1)$」。
+- 见到 `linear array` 与 $O(1)$ 同现，就是在考「最坏 $O(1)$ 还是摊销 $O(1)$」。
 
 ### 原题
 
@@ -258,17 +258,17 @@ F():
 
 > **来源**：H2(1)(2)(3)（各 2 分，p7）；22SU2(1)(2)（各 2 分，p2）——同题，措辞略异。
 
-(1) A linked-list stack can implement every individual push/pop in O(1) time.
-(2) A stack of unlimited size can be implemented with a linear array so that every individual push/pop takes O(1) time.
+(1) A linked-list stack can implement every individual push/pop in $O(1)$ time.
+(2) A stack of unlimited size can be implemented with a linear array so that every individual push/pop takes $O(1)$ time.
 (3) The core data structure used in depth-first search is a queue.
 
 ### 官方答案
 
-(9) **C.** Reaching the capacity and pushing again is overflow. Popping an empty stack is underflow. (10) **A.** Push and pop at the list head keep both operations O(1).
+(9) **C.** Reaching the capacity and pushing again is overflow. Popping an empty stack is underflow. (10) **A.** Push and pop at the list head keep both operations $O(1)$.
 
 (4) **B.** Only `top` is needed; the bottom is fixed at index 0.
 
-H2(1) **True.** Head insert/remove touches a constant number of pointers. H2(2) **False** under the ordinary contiguous-array implementation. A fixed array has finite capacity. A resizable array occasionally copies Θ(N) elements when growing, so pushes are amortized O(1) rather than worst-case O(1) individually. H2(3) **False.** DFS uses an explicit stack or the implicit recursion stack; BFS uses a queue.
+H2(1) **True.** Head insert/remove touches a constant number of pointers. H2(2) **False** under the ordinary contiguous-array implementation. A fixed array has finite capacity. A resizable array occasionally copies $\Theta(N)$ elements when growing, so pushes are amortized $O(1)$ rather than worst-case $O(1)$ individually. H2(3) **False.** DFS uses an explicit stack or the implicit recursion stack; BFS uses a queue.
 
 **（22SU2(1)(2) 原卷无答案，以下为自推并已验证）** (1) **True.** Head insertion and head deletion touch a constant number of pointers. (2) **False.** A linear array has finite capacity, and growing it copies $Θ(n)$ elements once, so pushes are amortized $O(1)$ rather than worst-case $O(1)$.
 
@@ -291,7 +291,7 @@ H2(1) **True.** Head insert/remove touches a constant number of pointers. H2(2) 
 |---|---|---|
 | 满容量再 push 叫 overflow | 入栈满 = overflow，出栈空 = underflow | 两词常被互换设置干扰 |
 | 栈顶 = 第一个结点 | 单链表只能在头部 $O(1)$ 插删 | 尾结点当栈顶要遍历找前驱 |
-| 「每次 $O(1)$」对扩容数组是 False | 摊销 $O(1)$ ≠ 最坏 $O(1)$ | 不能由「总共 $O(n)$」推出「每次 $O(1)$」 |
+| 「每次 $O(1)$」对扩容数组是 False | 摊销 $O(1)$ $\ne$ 最坏 $O(1)$ | 不能由「总共 $O(n)$」推出「每次 $O(1)$」 |
 > **验证**：`_final_work/verify/ch04-stack-queue.py` 第 11 节——倍增数组统计复制次数：$n=1024$ 累计复制 1023 个，$n=4096$ 累计 4095 个，印证「摊销 $O(1)$ 但单次可达 $Θ(n)$」。
 
 ### 易错点
@@ -336,7 +336,7 @@ D1(3) / E1(2): **B.** `5 4 1 3 2` is impossible — after popping 5 and 4 the to
 |---|---|---|---|
 | 要 5 | push 1..5，pop 5 | `[1,2,3,4]` | 得 5 |
 | 要 4 | pop 4 | `[1,2,3]` | 得 4 |
-| 要 1 | 栈顶 3 ≠ 1 | `[1,2,3]` | 卡住，非法 |
+| 要 1 | 栈顶 $3 \ne 1$ | `[1,2,3]` | 卡住，非法 |
 **312 判据**（选择题用）：存在 $i<j<k$ 使 $p_i<p_k<p_j$ 则非法。`5 4 1 3 2` 取 $i=1,j=3,k=4$，$1<3<5$，命中。再扫一遍「已入栈未弹出」个数非负；纯递增、纯递减的选项务必先划掉。
 
 ### 答案复盘
@@ -372,7 +372,7 @@ D1(3) / E1(2): **B.** `5 4 1 3 2` is impossible — after popping 5 and 4 the to
 
 > **来源**：A3（15 分，p5）；D4（15 分，p22）——D 卷末句改为 `give O(1) PUSH and POP pseudocode for both stacks`，其余逐字相同。
 
-Design two stacks in one array A[1..n], n > 1, so neither overflows unless their combined size is n. Explain the design and give pseudocode for PUSH and POP for both stacks, each in O(1) time.
+Design two stacks in one array A[1..n], n > 1, so neither overflows unless their combined size is n. Explain the design and give pseudocode for PUSH and POP for both stacks, each in $O(1)$ time.
 
 > **来源**：F2Q4（15 分，p28）——同一题型的完整 ADT 版。
 
@@ -380,7 +380,7 @@ Implement two stacks in a shared array A of size n. For each stack implement isE
 
 ### 官方答案
 
-Stack 1 grows up from `A[0]` and stack 2 grows down from `A[n−1]`.
+Stack 1 grows up from $A[0]$ and stack 2 grows down from $A[n-1]$.
 
 ```text
 top1 = -1          // top index of stack 1
@@ -407,7 +407,7 @@ The combined size $(top1+1)+(n-top2)$ equals $n$ exactly when $top1+1=top2$, so 
 
 | 操作 | top1 | top2 | 数组 |
 |---|---|---|---|
-| 初始 | −1 | 5 | `[ , , , , ]` |
+| 初始 | $-1$ | 5 | `[ , , , , ]` |
 | push1(1) / push2(9) | 0 | 4 | `[1, , , ,9]` |
 | push1(2) / push2(8) | 1 | 3 | `[1,2, ,8,9]` |
 | push1(3) | 2 | 3 | `[1,2,3,8,9]`，`top1+1==top2` 满 |
@@ -547,14 +547,14 @@ A. ((())  B. ())( ()  C. (()()))  D. ()))()
 
 ### 识别特征
 
-- 输入是数字与 `+ − * /` 混排、没有括号，或题干写 `postfix expression`。
+- 输入是数字与 $+, -, *, /$ 混排、没有括号，或题干写 `postfix expression`。
 - 要你给出求值结果和一段能报错的伪代码。
 
 ### 原题
 
 > **来源**：E4（15 分，p24）
 
-Evaluate a postfix expression using a stack. Only single-digit numeric operands and the binary operators `+`, `−`, `∗`, `/` are considered, with no whitespace.
+Evaluate a postfix expression using a stack. Only single-digit numeric operands and the binary operators $+$, $-$, $*$, $/$ are considered, with no whitespace.
 
 (1) [5] Describe the idea and evaluate `545*+5/`.
 (2) [10] Give pseudocode that returns the value for a valid expression and reports an error otherwise.
@@ -572,7 +572,7 @@ Evaluate a postfix expression using a stack. Only single-digit numeric operands 
 | + | [25] | $5 + 20 = 25$ |
 | 5 | [25,5] | push |
 | / | [5] | $25 / 5 = 5$ |
-**Answer: 5**, since `5 4 5 * + 5 / = (5 + 4×5) / 5 = 5`.
+**Answer: 5**, since $5\ 4\ 5 * + 5 / = (5 + 4\times 5) / 5 = 5$.
 
 (2)
 
@@ -621,7 +621,7 @@ Each step does constant work: $Θ(L)$ time and $O(L)$ space, where $L$ is the nu
 
 - 多位整数与空格分隔 → 扫描时按空格切词。
 - 中缀转后缀（调度场算法）→ 运算符栈比较优先级，括号特判。
-- 支持一元负号 → 用 `#` 或 `~` 单独表示，与二元 `−` 区分。
+- 支持一元负号 → 用 `#` 或 `~` 单独表示，与二元 $-$ 区分。
 
 ## 题型 04.8 用栈或队列反转序列
 
@@ -714,7 +714,7 @@ Each call stores one element: $Θ(n)$ time and $O(n)$ call-stack space — the o
 
 1. 以为 `func(Q)` 只是清空队列 → 元素个数不变（选项 C 是陷阱）。
 2. 队列反转时用了 `Q[i]` 下标访问 → C7 只允许 ADT 操作。
-3. 旋转法写成转 $n$ 次再收 → 每轮收进重复值。防法：内层 `j = 1 to remaining − 1`。
+3. 旋转法写成转 $n$ 次再收 → 每轮收进重复值。防法：内层 $j = 1 \text{ to } \mathrm{remaining}-1$。
 4. 递归版声称 $O(1)$ 空间 → 递归深度 $n$，要写 $O(n)$ 调用栈。
 
 ### 变体
@@ -766,7 +766,7 @@ size():    return Q1.size()
 2. **push 贵版**（官方）：新元素进 Q2，把 Q1 全部按原顺序接到 Q2 后面，交换 Q1 与 Q2 的引用。此后 Q1 队首始终是栈顶。
 3. 推演 push(1)、push(2)、push(3)：每次 Q2 收新元素、再把 Q1 整体接上去，依次得 Q1 = `[1]`、`[2,1]`、`[3,2,1]`，队首始终是最新元素。
 4. `pop()` 直接 `Q1.dequeue()`，依次弹出 3、2、1，与栈一致。
-5. **对称的 pop 贵版**：push 直接 `Q1.enqueue(x)`；pop 时把 Q1 前 `size−1` 个搬到 Q2，弹出最后一个，再交换 Q1 与 Q2。
+5. **对称的 pop 贵版**：push 直接 `Q1.enqueue(x)`；pop 时把 Q1 前 $\mathrm{size}-1$ 个搬到 Q2，弹出最后一个，再交换 Q1 与 Q2。
 
 | 方案 | push | pop | 适用场合 |
 |---|---|---|---|
@@ -792,7 +792,7 @@ size():    return Q1.size()
 ### 变体
 
 - 用两个栈实现队列 → `out` 空时把 `in` 全倒过去，摊销 $O(1)$。
-- 用一个队列实现栈 → pop 时把前 `size−1` 个轮转回队尾，$Θ(n)$。
+- 用一个队列实现栈 → pop 时把前 $\mathrm{size}-1$ 个轮转回队尾，$Θ(n)$。
 - 要求 push、pop 都 $O(1)$ → 只能用 deque 或链表，超出「只用队列操作」的前提。
 
 ## 题型 04.10 逐词反转字符串
@@ -806,7 +806,7 @@ size():    return Q1.size()
 
 > **来源**：G3（10 分，p31）
 
-For a string s of n characters, print each individual word reversed while keeping word order. Example: `Hello World` becomes `olleH dlroW`. Give an O(n) algorithm.
+For a string s of n characters, print each individual word reversed while keeping word order. Example: `Hello World` becomes `olleH dlroW`. Give an $O(n)$ algorithm.
 
 ### 官方答案
 

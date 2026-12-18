@@ -21,7 +21,7 @@ title: 03 链表（Linked Lists）
 |---|---|---|
 | 给一段递归/循环代码，问 "What does the following function do" 或输出 | 逐层展开调用栈或逐结点走一遍，写出序列 | 2–3 |
 | "Reverse / merge / delete / intersect ... Give pseudocode" | 15 行内可运行的指针操作加边界 | 10–15 |
-| 给类定义（first/last/N 或只有 tail），问五个操作的 worst-case | 查「有没有那个指针」，逐项给 O(·) 和理由 | 3×5 或 2 |
+| 给类定义（first/last/N 或只有 tail），问五个操作的 worst-case | 查「有没有那个指针」，逐项给 $O(\cdot)$ 和理由 | $3\times 5$ 或 2 |
 | "Which statement is NOT true / NOT an advantage" | 结构性质辨析：双向是否更难实现、链表是否省内存 | 2–3 |
 | 给结点链，要求「画改链后的所有连接」 | 逐结点列出 next/prev 各指谁，不能只画一条线 | 10 |
 
@@ -36,15 +36,15 @@ title: 03 链表（Linked Lists）
 | 3 | 头插 / 尾插 | 头插 `new.next = head; head = new`；尾插 `tail.next = new; tail = new` | 建表、反转、约瑟夫环；决定输出正序还是逆序 |
 | 4 | 双指针（快慢 / 先后） | 快慢：`slow` 一步、`fast` 两步；先后：两指针差 k 步 | 找中点、倒数第 k、判环（见附录） |
 | 5 | 三指针反转 | `prev / curr / nextNode`，每轮先存后继再改链 | 03.2 的全部代码题，少一个指针就断链 |
-| 6 | 双向链表 | 每结点 `prev` 与 `next` 互为反指 | 反转要交换两个指针；拼接改四条；删尾 O(1) |
+| 6 | 双向链表 | 每结点 `prev` 与 `next` 互为反指 | 反转要交换两个指针；拼接改四条；删尾 $O(1)$ |
 | 7 | 循环链表 | `tail.next = head`，表里没有 null | 终止条件 `curr.next == first`；遍历要防死循环 |
-| 8 | 复杂度表 | 已知前驱插入/删除 O(1)；按下标访问 O(n) | 03.8 的 15 分表格题，不能背结论，要看指针 |
+| 8 | 复杂度表 | 已知前驱插入/删除 $O(1)$；按下标访问 $O(n)$ | 03.8 的 15 分表格题，不能背结论，要看指针 |
 
 **头插还是尾插，决定输出顺序。** 头插把新结点放最前，读出来与插入顺序相反；尾插保持顺序。B 8 的 `add` 是尾插，所以环是 1,2,3,2,2,4；若改成头插，`display` 会打出 4,2,2,3,2,1。
 
 **哑结点是删除题的命门。** 没有哑结点，删第一个数据结点要单独改 `head`，代码立刻多一个分支。D 3 的 `p` 从哑结点出发，判断 `p.next.data`；A 2 的游标从 `head.next` 出发，读数据结点。两处方向相反，混用就把哨兵的垃圾值输出。
 
-**单向删除要前驱，双向删除不要。** 单链表删 `p` 必须知道前驱，所以 D 3 的循环看 `p.next`、删完 `p` 不动。双向表有 `prev`，`removeLast()` 才能 O(1)（H 5）。这是 03.8 表格题的分水岭。
+**单向删除要前驱，双向删除不要。** 单链表删 `p` 必须知道前驱，所以 D 3 的循环看 `p.next`、删完 `p` 不动。双向表有 `prev`，`removeLast()` 才能 $O(1)$（H 5）。这是 03.8 表格题的分水岭。
 
 **循环链表的「尾」有两种定义。** `curr.next == first` 说明 `curr` 是尾结点；`curr == first` 说明绕完一圈回到起点。哪个对取决于判断写在循环体前还是后，C 1(10) 官方两个都认，但首选 D。
 
@@ -116,7 +116,7 @@ voice func(Node head) {
 
 ### 解题步骤
 
-1. 画 3 个结点 `1 → 2 → 3 → null`，标出 `head`。
+1. 画 3 个结点 $1\to 2\to 3\to \text{null}$，标出 `head`。
 2. 从 `func(1)` 起逐层展开，每进一层写「调用」，每退一层写「打印」：
 
 | 步 | 调用 / 返回 | 当前 head | 这一层做了什么 | 已输出 |
@@ -131,7 +131,7 @@ voice func(Node head) {
 
 3. 读表：输出 `3 2 1`，从表尾打到表头，即逆序，选 B。
 4. 反检查：把 `print` 挪到 `func(head.next)` 之前，第 1–3 步各打印一次，输出 `1 2 3`。顺序完全由语句位置决定。
-5. 复杂度：n 次调用、n 层栈帧，时间 O(n)、额外空间 O(n)。
+5. 复杂度：n 次调用、n 层栈帧，时间 $O(n)$、额外空间 $O(n)$。
 
 > **验证**：按上表逐层展开复核，等价于对 3 结点链表手工执行；本章为指针题，无需求值脚本。
 
@@ -140,9 +140,9 @@ voice func(Node head) {
 | 答案里的这一行 | 背后的规则 | 为什么不用别的方法 |
 |---|---|---|
 | B（逆序） | 打印在递归调用之后 = 在「归」的阶段执行 | 不能只看 `func(head.next)` 就断定先打印；顺序由语句位置决定 |
-| 一路走到 null 才停 | base case 保证递归深度恰为 n+1 | 漏写 base case 会栈溢出，那是运行时错误，不是本题问的顺序 |
+| 一路走到 null 才停 | base case 保证递归深度恰为 $n+1$ | 漏写 base case 会栈溢出，那是运行时错误，不是本题问的顺序 |
 | 每个结点恰好打印一次 | 每层只有一个 print，且只在回程执行一次 | 不能用循环数打印次数代替：换循环要显式栈 |
-| 时间 O(n)、栈 O(n) | n 次调用、n 层栈帧 | 不能答 O(1) 空间；递归深度等于表长 |
+| 时间 $O(n)$、栈 $O(n)$ | n 次调用、n 层栈帧 | 不能答 $O(1)$ 空间；递归深度等于表长 |
 
 ### 易错点
 
@@ -156,7 +156,7 @@ voice func(Node head) {
 - 打印移到递归前：输出 `1 2 3`（正序），同一道题最常改的一行。
 - 改成 `sum += head.data` 放在递归后：从表尾往回累加，结果仍是总和，但浮点题里这个顺序决定误差方向。
 - 改成 `func(head.next); head.next = prev;`：递归反转链表（见 03.2 变体）。
-- 连续调用两次 `func(head.next)`：每结点打印两次，调用次数 2^n，考递归树而不是链表。
+- 连续调用两次 `func(head.next)`：每结点打印两次，调用次数 $2^n$，考递归树而不是链表。
 
 ## 题型 03.2 原地反转单链表
 
@@ -164,7 +164,7 @@ voice func(Node head) {
 
 - 关键词 "reverse ... in place"、"return the new head"、"without creating new nodes"。
 - 给 `Node { int data; Node next; }` 与 `L.head`，要求 pseudocode，常配一问复杂度。
-- 也有判断题问「链表反转能否 O(n)」；采分点在三指针的赋值顺序和返回谁。
+- 也有判断题问「链表反转能否 $O(n)$」；采分点在三指针的赋值顺序和返回谁。
 
 ### 原题
 
@@ -173,7 +173,7 @@ voice func(Node head) {
 (1) [10] Reverse a singly linked list L in place and return the new head. Each node has integer data and pointer next; the head is L.head. Give pseudocode.
 (2) [4] Analyze its time complexity using Big-O for n nodes.
 
-> **同题**：H 2(4)（2 分，p7）、22SU 2(4)（2 分，p2）——判断题 "One can reverse the order of the elements in a linked list in time O(n)."，答案 True。
+> **同题**：H 2(4)（2 分，p7）、22SU 2(4)（2 分，p2）——判断题 "One can reverse the order of the elements in a linked list in time $O(n)$."，答案 True。
 
 ### 官方答案
 
@@ -192,11 +192,11 @@ reverseList(L):
     return L.head
 ```
 
-(2) Each node is processed once, so the time is Θ(n), hence O(n). Only a constant number of pointers are kept, so the auxiliary space is O(1).
+(2) Each node is processed once, so the time is $\Theta(n)$, hence $O(n)$. Only a constant number of pointers are kept, so the auxiliary space is $O(1)$.
 
 ### 解题步骤
 
-1. 画初始图 `1 → 2 → 3 → null`，标出 `prev = null`、`curr = 1`。
+1. 画初始图 $1\to 2\to 3\to \text{null}$，标出 `prev = null`、`curr = 1`。
 2. 每轮只做四件事，顺序不能换：存后继、改链、`prev = curr`、`curr = nextNode`。
 3. 逐个结点填指针变化表：
 
@@ -204,12 +204,12 @@ reverseList(L):
 |---|---|---|---|---|---|
 | 初始 | 1 | — | — | null | 空 |
 | 1 | 1 | 2 | null | 1 | 1 |
-| 2 | 2 | 3 | 1 | 2 | 2 → 1 |
-| 3 | 3 | null | 2 | 3 | 3 → 2 → 1 |
-| 停 | null | — | — | 3 | 3 → 2 → 1 |
+| 2 | 2 | 3 | 1 | 2 | $2\to 1$ |
+| 3 | 3 | null | 2 | 3 | $3\to 2\to 1$ |
+| 停 | null | — | — | 3 | $3\to 2\to 1$ |
 
 4. 循环条件 `curr != null`；结束时 `prev` 指向原表尾，就是新表头，赋值回 `L.head` 再返回。
-5. 复杂度：n 个结点各进一次循环 → Θ(n)；只有三个变量 → O(1)。边界：空表不进入循环返回 null，单结点一轮收尾。
+5. 复杂度：n 个结点各进一次循环 → $\Theta(n)$；只有三个变量 → $O(1)$。边界：空表不进入循环返回 null，单结点一轮收尾。
 
 ### 答案复盘
 
@@ -218,7 +218,7 @@ reverseList(L):
 | `nextNode = curr.next` 写在最前 | 改 `curr.next` 会丢掉后继，必须先存 | 先改链再找后继，链表断成两截 |
 | `curr.next = prev` | 反转就是让当前结点指回前驱 | 写成 `prev.next = curr` 是顺着接，方向没反 |
 | `L.head = prev` | 新表头是原表尾 | 不能返回 `curr`：循环结束时它是 null |
-| Θ(n) / O(1) | 每结点一次改链、常数指针 | 不能答 O(n) 空间；那是递归版的代价 |
+| $\Theta(n)$ / $O(1)$ | 每结点一次改链、常数指针 | 不能答 $O(n)$ 空间；那是递归版的代价 |
 
 ### 易错点
 
@@ -241,8 +241,8 @@ Node reverse(Node head) {
 }
 ```
 
-调用栈：`reverse(1)` → `reverse(2)` → `reverse(3)` 命中 base case 返回 3；回程做 `2.next.next = 2`、`2.next = null`，再做 `1.next.next = 1`、`1.next = null`。时间 O(n)，栈 O(n)。
-- 只反转前 k 个：循环加计数 `i < k`，记住第 k+1 个结点接回表尾。
+调用栈：`reverse(1)` → `reverse(2)` → `reverse(3)` 命中 base case 返回 3；回程做 `2.next.next = 2`、`2.next = null`，再做 `1.next.next = 1`、`1.next = null`。时间 $O(n)$，栈 $O(n)$。
+- 只反转前 k 个：循环加计数 `i < k`，记住第 $k+1$ 个结点接回表尾。
 - 每 k 个一组反转：先写 `reverseK(head, k)` 处理一组，再对剩余部分递归。
 - 反转双向链表：每结点交换 `prev` 与 `next`，见 03.6。
 
@@ -281,7 +281,7 @@ mergeDistinct(list1, list2):
     return list3
 ```
 
-At each iteration the smaller remaining value is selected, so the output is sorted and contains every input value. Equal values are consecutive and only the first is appended. Each of the m + n input nodes is consumed once: Θ(m + n) time, O(1) auxiliary working space, O(k) space for k output nodes.
+At each iteration the smaller remaining value is selected, so the output is sorted and contains every input value. Equal values are consecutive and only the first is appended. Each of the $m+n$ input nodes is consumed once: $\Theta(m+n)$ time, $O(1)$ auxiliary working space, $O(k)$ space for $k$ output nodes.
 
 ### 解题步骤
 
@@ -303,7 +303,7 @@ At each iteration the smaller remaining value is selected, so the output is sort
 | 8 | null | null | — | 循环结束 | 1, 2, 3, 5, 6, 7 |
 
 第 3、4 步是关键：两个 3 相邻，第二个被 `tail.data != value` 挡掉，说明去重必须与「上一个输出」比。
-6. 复杂度：每结点只被取一次 → Θ(m+n)；工作指针只有三个 → O(1)；输出 k 个新结点 → O(k)。原地复用结点时必须补 `tail.next = null`。
+6. 复杂度：每结点只被取一次 → $\Theta(m+n)$；工作指针只有三个 → $O(1)$；输出 k 个新结点 → $O(k)$。原地复用结点时必须补 `tail.next = null`。
 
 > **验证**：按上表逐行复核，第 4 步的「不追加」是去重是否正确的唯一判别点；无需求值脚本。
 
@@ -315,7 +315,7 @@ At each iteration the smaller remaining value is selected, so the output is sort
 | 循环条件用 `or` | 一方耗尽后，另一方剩余段整体有序，要接上 | 用 `and` 会在第一个表走完时停下，丢掉尾部 |
 | 与 `tail.data` 比较 | 合并后的重复值一定相邻 | 不能分别对两个表去重：3 在两表各出现一次，仍是重复 |
 | `<=` 而不是 `<` | 相等时先取 p，两个游标各走一步，行为确定 | 用 `<` 也能过，但相等时先走 q，输出顺序依赖实现 |
-| 新建结点 | 官方解法不改输入，代价是 O(k) 输出空间 | 原地合并省空间，但会破坏输入表；题目没要求保留不算错 |
+| 新建结点 | 官方解法不改输入，代价是 $O(k)$ 输出空间 | 原地合并省空间，但会破坏输入表；题目没要求保留不算错 |
 
 ### 易错点
 
@@ -323,13 +323,13 @@ At each iteration the smaller remaining value is selected, so the output is sort
 2. 循环写 `p != null and q != null`，之后又忘记接剩余段——丢元素。
 3. 去重时比较 `p.data != q.data`——只去跨表重复，去不掉表内重复（如 `[1,1,2]`）。
 4. 把「去重」理解成求交集——题目说 "contain every value appearing in either input"，是并集。
-5. 复杂度答 O(k) 时间——时间是输入规模 m+n，输出 k ≤ m+n。
+5. 复杂度答 $O(k)$ 时间——时间是输入规模 $m+n$，输出 $k\le m+n$。
 
 ### 变体
 
 - 不去重：删掉最后那个 if，直接 `tail.next = new Node(value)`。
-- 原地合并：`tail.next = p` 或 `q`，游标前移，最后 `tail.next = null`，空间 O(1)。
-- 三个有序表合并：三个游标取最小，去重逻辑不变，O(a+b+c)。
+- 原地合并：`tail.next = p` 或 `q`，游标前移，最后 `tail.next = null`，空间 $O(1)$。
+- 三个有序表合并：三个游标取最小，去重逻辑不变，$O(a+b+c)$。
 - 求交集：小的那边前进，相等才输出，见 03.4。
 
 ## 题型 03.4 两个有序链表的交集
@@ -337,7 +337,7 @@ At each iteration the smaller remaining value is selected, so the output is sort
 ### 识别特征
 
 - 关键词 "identify their common data elements"、"output them in a sorted list3"，两表已升序。
-- 10 分代码加 3 分 Θ 复杂度；是 03.3 的「只留相等」版，但循环条件和移动规则都相反。
+- 10 分代码加 3 分 $\Theta$ 复杂度；是 03.3 的「只留相等」版，但循环条件和移动规则都相反。
 - 采分点：小的那边前进；相等时两个都前进；循环用 `and` 而不是 `or`。
 
 ### 原题
@@ -346,7 +346,7 @@ At each iteration the smaller remaining value is selected, so the output is sort
 
 Given two sorted integer linked lists, list1 and list2, identify their common data elements and output them in a sorted list3.
 (1) [10] Give pseudocode.
-(2) [3] Analyze the time complexity using Θ notation for lengths m, n.
+(2) [3] Analyze the time complexity using $\Theta$ notation for lengths m, n.
 
 ### 官方答案
 
@@ -371,7 +371,7 @@ intersect(list1, list2):
     return list3
 ```
 
-(2) Worst-case running time is Θ(m + n) for nonempty inputs: each pointer advances at most its own length, and inputs can force a linear number of advances. Auxiliary working space is O(1); O(k) nodes are allocated for k results.
+(2) Worst-case running time is $\Theta(m+n)$ for nonempty inputs: each pointer advances at most its own length, and inputs can force a linear number of advances. Auxiliary working space is $O(1)$; $O(k)$ nodes are allocated for $k$ results.
 
 ### 解题步骤
 
@@ -382,15 +382,15 @@ intersect(list1, list2):
 
 | 步 | p | q | 比较 | 动作 | 输出 |
 |---|---|---|---|---|---|
-| 1 | 1 | 3 | 1 < 3 | p 前进 | 空 |
+| 1 | 1 | 3 | $1\lt 3$ | p 前进 | 空 |
 | 2 | 3 | 3 | 相等 | 输出 3，两个都前进 | 3 |
-| 3 | 5 | 4 | 5 > 4 | q 前进 | 3 |
+| 3 | 5 | 4 | $5\gt 4$ | q 前进 | 3 |
 | 4 | 5 | 5 | 相等 | 输出 5，两个都前进 | 3, 5 |
-| 5 | 7 | 8 | 7 < 8 | p 前进 | 3, 5 |
+| 5 | 7 | 8 | $7\lt 8$ | p 前进 | 3, 5 |
 | 6 | null | 8 | p 为空 | 停 | 3, 5 |
 
-5. 复杂度：p 最多走 m 步、q 最多走 n 步，每步常数 → Θ(m+n)；只多三个指针 → O(1)；输出 k 个结点 O(k)。
-6. 重复元素：官方算法给多重集交集，值 v 出现 min(count1, count2) 次；若要集合语义，输出时再与 `tail` 比一次。
+5. 复杂度：p 最多走 m 步、q 最多走 n 步，每步常数 → $\Theta(m+n)$；只多三个指针 → $O(1)$；输出 k 个结点 $O(k)$。
+6. 重复元素：官方算法给多重集交集，值 $v$ 出现 $\min(\text{count1},\text{count2})$ 次；若要集合语义，输出时再与 `tail` 比一次。
 
 > **验证**：按上表逐行复核，第 2、4 步两个游标同时前移是交集正确性的关键。
 
@@ -401,28 +401,28 @@ intersect(list1, list2):
 | `p.data < q.data` 时只走 p | 对方只增，小的值不可能再与对方任何剩余值相等 | 两边同时前进会跳过可能相等的元素 |
 | 相等时两个都前进 | 一个值只配对一次，多重集按次数配对 | 只走一个会让同一个 p 与多个 q 重复配对 |
 | 循环条件用 `and` | 一方耗尽，交集一定为空 | 用 `or` 会继续输出剩余元素，那是并集 |
-| Θ(m+n) | 两个指针各自单调前进，总步数不超过 m+n | 不能答 Θ(min(m,n))：`[1..m]` 与 `[m..]` 要走满 m+n 步 |
+| $\Theta(m+n)$ | 两个指针各自单调前进，总步数不超过 $m+n$ | 不能答 $\Theta(\min(m,n))$：`[1..m]` 与 `[m..]` 要走满 $m+n$ 步 |
 
 ### 易错点
 
 1. 相等时只走 p——下一个 q 若还是同值，会重复输出。
 2. 循环条件抄成 `or`——一方空后继续，把并集当交集交上去。
 3. 忘记 `.next` 跳过哑结点——垃圾值参与比较，输出多一个莫名的值。
-4. 复杂度答 Θ(min(m,n))——每步只走一个指针，最坏是 m+n。
+4. 复杂度答 $\Theta(\min(m,n))$——每步只走一个指针，最坏是 $m+n$。
 
 ### 变体
 
 - 求并集（去重）：小的取走，相等取一次，见 03.3。
-- 求差集 A − B：`p < q` 时输出 p 后 p 前进；相等时都前进但不输出；`p > q` 只走 q。
+- 求差集 $A-B$：`p < q` 时输出 p 后 p 前进；相等时都前进但不输出；`p > q` 只走 q。
 - 求对称差：相等时不输出、都走；不等时把小的输出并前进。
-- 无序链表求交集：先排序 O(m log m + n log n)，或把一个表装进 HashSet，期望 O(m+n)。
+- 无序链表求交集：先排序 $O(m\log m+n\log n)$，或把一个表装进 HashSet，期望 $O(m+n)$。
 
 ## 题型 03.5 按值删除结点与值域查询
 
 ### 识别特征
 
 - 关键词 "sentinel head"、"delete every node whose data equals x"，给 `p.next` 与 `p.data`。
-- 第二问不是链表操作，而是「n 个查询能否总 O(n)」——先看值域，值域小就开数组。
+- 第二问不是链表操作，而是「n 个查询能否总 $O(n)$」——先看值域，值域小就开数组。
 - 采分点：p 从哑结点起、删除后不前进、第二问用直接寻址。
 
 ### 原题
@@ -431,7 +431,7 @@ intersect(list1, list2):
 
 A singly linked list has a sentinel head with no data. Each remaining node p has p.next and integer p.data in [0, 100].
 (1) [10] Given integer x, design pseudocode to delete every node whose data equals x.
-(2) [5] There are n > 1 nodes. Given n arbitrary integer query values, can all their membership questions be answered in total O(n) time? Explain.
+(2) [5] There are $n\gt 1$ nodes. Given n arbitrary integer query values, can all their membership questions be answered in total $O(n)$ time? Explain.
 
 ### 官方答案
 
@@ -448,7 +448,7 @@ deleteAll(list, x):
             p = p.next
 ```
 
-After a deletion, do not advance p: the new successor may also contain x. Every data node is either removed or passed once. Time is Θ(n); extra space is O(1). An empty data list and consecutive matches are handled correctly.
+After a deletion, do not advance p: the new successor may also contain x. Every data node is either removed or passed once. Time is $\Theta(n)$; extra space is $O(1)$. An empty data list and consecutive matches are handled correctly.
 
 (2) Yes. Build a Boolean presence array over the fixed value range, then answer each query with a bounds check and one lookup.
 
@@ -465,7 +465,7 @@ for x in queries:
         print(false)
 ```
 
-Preprocessing costs O(n+101) and the n queries cost O(n), so total time is O(n) with O(101) = O(1) extra space.
+Preprocessing costs $O(n+101)$ and the n queries cost $O(n)$, so total time is $O(n)$ with $O(101)=O(1)$ extra space.
 
 ### 解题步骤
 
@@ -473,7 +473,7 @@ Preprocessing costs O(n+101) and the n queries cost O(n), so total time is O(n) 
 
 1. `p` 从哑结点起，不当数据结点用——删除第一个数据结点时也有前驱。
 2. 只看 `p.next`：`p` 的角色是「待检查结点的前驱」。命中就 `p.next = p.next.next`，`p` 不动；未命中才 `p = p.next`。
-3. 用 `1 → 2 → 3 → 2 → 4`、x = 2 走一遍：
+3. 用 $1\to 2\to 3\to 2\to 4$、$x=2$ 走一遍：
 
 | 步 | p（前驱） | p.next | 命中 | 动作 | 表 |
 |---|---|---|---|---|---|
@@ -484,13 +484,13 @@ Preprocessing costs O(n+101) and the n queries cost O(n), so total time is O(n) 
 | 4 | 3 | 4 | 否 | p = 4 | 1 3 4 |
 | 5 | 4 | null | — | 结束 | 1 3 4 |
 
-第 1 步删完 p 不动，第 2 步才能看到新后继 3；若删完就前进，`1 → 2 → 2 → 3` 会漏掉第二个 2。
-4. 复杂度：每结点至多被 p 越过一次，删除 O(1) → Θ(n)，空间 O(1)。
+第 1 步删完 p 不动，第 2 步才能看到新后继 3；若删完就前进，$1\to 2\to 2\to 3$ 会漏掉第二个 2。
+4. 复杂度：每结点至多被 p 越过一次，删除 $O(1)$ → $\Theta(n)$，空间 $O(1)$。
 
 **(2) 查询**
 
-5. 值域 0–100，开 101 个 boolean，先遍历置位 O(n)；每个查询先判 `0 <= x <= 100`，再查数组 O(1)；n 个查询 O(n)。
-6. 总计 O(n+101) + O(n) = O(n)，空间 O(101) = O(1)。101 是常数，要说明它不随 n 增长。
+5. 值域 0–100，开 101 个 boolean，先遍历置位 $O(n)$；每个查询先判 $0\le x\le 100$，再查数组 $O(1)$；n 个查询 $O(n)$。
+6. 总计 $O(n+101)+O(n)=O(n)$，空间 $O(101)=O(1)$。101 是常数，要说明它不随 n 增长。
 
 > **验证**：删除过程按上表逐结点复核；查询的 101 次置位可用一遍循环复算，无需求值脚本。
 
@@ -500,27 +500,27 @@ Preprocessing costs O(n+101) and the n queries cost O(n), so total time is O(n) 
 |---|---|---|
 | p 从哑结点开始 | 删除需要前驱，哨兵给第一个数据结点当前驱 | 从 head.next 起删不掉第一个结点，还得单独改 head |
 | 删除后 p 不前进 | 新后继可能还是 x（连续重复） | 前进会漏掉 `2,2,2` 中的后两个 |
-| 第二问用数组 | 值域固定 0–100，直接寻址 O(1) | 每个查询扫链表是 Θ(n²)，不满足 O(n) |
+| 第二问用数组 | 值域固定 0–100，直接寻址 $O(1)$ | 每个查询扫链表是 $\Theta(n^2)$，不满足 $O(n)$ |
 
 ### 易错点
 
 1. 删除后写 `p = p.next`——连续两个 x 只删一个，最经典的丢分点。
 2. 判断写 `p.data == x` 但 p 从 `head.next` 起——第一个结点永远删不掉。
 3. 循环写 `while p != null` 却在体内访问 `p.next.data`——最后一轮空指针。
-4. 第二问答「先排序再二分」——排序已 O(n log n)，超过 O(n)。
+4. 第二问答「先排序再二分」——排序已 $O(n\log n)$，超过 $O(n)$。
 
 ### 变体
 
 - 只删第一个 x：命中后 `break`。
-- 删除区间 [a, b]：条件改成 `a <= p.next.data && p.next.data <= b`。
-- 值域 0–10^9：数组开不下，改 HashSet（期望 O(n)）或先排序再二分（O(n log n)）。
+- 删除区间 $[a,b]$：条件改成 `a <= p.next.data && p.next.data <= b`。
+- 值域 $0$–$10^9$：数组开不下，改 HashSet（期望 $O(n)$）或先排序再二分（$O(n\log n)$）。
 
 ## 题型 03.6 双向链表：反转、拼接与结构判断
 
 ### 识别特征
 
 - 结点有 `prev` 和 `next`，题干出现 "doubly linked list"。
-- 三种问法：反转并 "draw all node connections"（B 6）、两表 O(1) 拼接（F 1(9)、22SP 2）、结构性质辨析（B 1(5)）。
+- 三种问法：反转并 "draw all node connections"（B 6）、两表 $O(1)$ 拼接（F 1(9)、22SP 2）、结构性质辨析（B 1(5)）。
 - 画图题按「每个结点的 next/prev 各指谁」列表，不能只画一根线；拼接题数「改了几条链」。
 
 ### 原题
@@ -546,7 +546,7 @@ fun(head_ref):
         head_ref = temp.prev
 ```
 
-> **同组**：F 1(9)（2 分，p27）Two doubly linked lists, each of length n, have head and tail references available in O(1). How long does it take to combine them into one circular linked list? A. O(n) B. O(log n) C. O(1) D. Illegal operation
+> **同组**：F 1(9)（2 分，p27）Two doubly linked lists, each of length n, have head and tail references available in $O(1)$. How long does it take to combine them into one circular linked list? A. $O(n)$ B. $O(\log n)$ C. $O(1)$ D. Illegal operation
 
 > B 1(5)（3 分，p11）Which statement about a doubly linked list is NOT true? A. Traversal is possible in both directions. B. It requires extra space. C. It is easier to implement than a singly linked list. D. It stores next and previous node addresses.
 
@@ -558,7 +558,7 @@ fun(head_ref):
 
 head_ref -> node6 <-> node5 <-> node4 <-> node3 <-> node2 <-> node1.
 
-Now node6.prev = null and node1.next = null. For each i = 2, ..., 6, node_i.next points to node_(i-1); for each i = 1, ..., 5, node_i.prev points to node_(i+1). At each step, the old next becomes prev, which is then followed to continue along the original list. Finally, temp.prev is the new head. Time is Θ(n); auxiliary space is O(1).
+Now node6.prev = null and node1.next = null. For each $i=2,\ldots,6$, node_i.next points to node_(i-1); for each $i=1,\ldots,5$, node_i.prev points to node_(i+1). At each step, the old next becomes prev, which is then followed to continue along the original list. Finally, temp.prev is the new head. Time is $\Theta(n)$; auxiliary space is $O(1)$.
 
 **F 1(9)**：**C**. Link tail1 to head2 and tail2 to head1, and set the corresponding previous links. A constant number of pointer changes suffices.
 
@@ -576,7 +576,7 @@ concat(L1, L2):
     return L1
 ```
 
-Two links are rewired and the tail reference is updated; no node is allocated, so the time is Θ(1) with head/tail references assumed. If a list object stores only `head`, finding its tail costs Θ(n).
+Two links are rewired and the tail reference is updated; no node is allocated, so the time is $\Theta(1)$ with head/tail references assumed. If a list object stores only `head`, finding its tail costs $\Theta(n)$.
 
 ### 解题步骤
 
@@ -598,7 +598,7 @@ Two links are rewired and the tail reference is updated; no node is allocated, s
 
 **(B) 拼接**
 
-4. F 1(9) 要成环，首尾都要接，共四条：`tail1.next = head2`、`head2.prev = tail1`、`tail2.next = head1`、`head1.prev = tail2`。四个赋值与 n 无关，O(1)。
+4. F 1(9) 要成环，首尾都要接，共四条：`tail1.next = head2`、`head2.prev = tail1`、`tail2.next = head1`、`head1.prev = tail2`。四个赋值与 n 无关，$O(1)$。
 5. 22SP 2 是线性拼接，只需两条：`tail1.next = head2`、`head2.prev = tail1`，再更新 `tail`。题目禁止建新结点，必须复用原结点（原卷 `Public class Node` 首字母大写属印刷错误，按 `public` 读）。边界：L1 空返回 L2，L2 空返回 L1。
 
 **(C) 结构判断**
@@ -611,8 +611,8 @@ Two links are rewired and the tail reference is updated; no node is allocated, s
 |---|---|---|
 | `current = current.prev`（改链后） | 交换后 prev 就是旧 next，沿它走等于沿原表前进 | 写 `current = current.next` 会原地打转，因为 next 已改成旧 prev |
 | `head_ref = temp.prev` | 最后一轮的 temp 是原表尾的前驱，它的 prev 已指向原表尾 | 不能写 `head_ref = temp`：那是 node5，不是新头 node6 |
-| 拼接是 O(1) | 有 head 和 tail，改常数条链 | 不能答 O(n)：没有遍历，也没搬结点 |
-| 22SP 2 复用结点 | 题目明确 "does not create new nodes" | `new Node` 多 O(n) 空间且改原表，违反要求 |
+| 拼接是 $O(1)$ | 有 head 和 tail，改常数条链 | 不能答 $O(n)$：没有遍历，也没搬结点 |
+| 22SP 2 复用结点 | 题目明确 "does not create new nodes" | `new Node` 多 $O(n)$ 空间且改原表，违反要求 |
 
 ### 易错点
 
@@ -625,7 +625,7 @@ Two links are rewired and the tail reference is updated; no node is allocated, s
 
 - 反转双向链表并返回新头：把代码包成函数，最后 `return temp == null ? head_ref : temp.prev`。
 - 双向循环链表反转：无 null 结尾，循环条件改 `current != head`，头结点要额外处理。
-- 删除已知结点 p（有引用）：`p.prev.next = p.next; p.next.prev = p.prev`，O(1)，对比单链表 O(n)。
+- 删除已知结点 p（有引用）：`p.prev.next = p.next; p.next.prev = p.prev`，$O(1)$，对比单链表 $O(n)$。
 
 ## 题型 03.7 循环链表：终止条件与去重输出
 
@@ -702,7 +702,7 @@ public class Question8 {
 
 **B 8**：Output 1: 1 2 3 2 2 4；Output 2: 1 2 3 4.
 
-There are two spaces after each colon: one from the label and one from display. The first display follows insertion order around the circular list. During test, the first node containing 2 is retained and both later nodes containing 2 are bypassed. The surviving list is 1 -> 2 -> 3 -> 4 -> 1. This input does not expose the method's stale-tail issue when a duplicated tail is removed.
+There are two spaces after each colon: one from the label and one from display. The first display follows insertion order around the circular list. During test, the first node containing 2 is retained and both later nodes containing 2 are bypassed. The surviving list is $1\to 2\to 3\to 4\to 1$. This input does not expose the method's stale-tail issue when a duplicated tail is removed.
 
 ### 解题步骤
 
@@ -718,11 +718,11 @@ There are two spaces after each colon: one from the label and one from display. 
 | 第几次 add | 插入值 | 环（从 head 起） | tail |
 |---|---|---|---|
 | 1 | 1 | 1 | 1 |
-| 2 | 2 | 1 -> 2 | 2 |
-| 3 | 3 | 1 -> 2 -> 3 | 3 |
-| 4 | 2 | 1 -> 2 -> 3 -> 2 | 第 4 个结点 |
-| 5 | 2 | 1 -> 2 -> 3 -> 2 -> 2 | 第 5 个结点 |
-| 6 | 4 | 1 -> 2 -> 3 -> 2 -> 2 -> 4 | 4 |
+| 2 | 2 | $1\to 2$ | 2 |
+| 3 | 3 | $1\to 2\to 3$ | 3 |
+| 4 | 2 | $1\to 2\to 3\to 2$ | 第 4 个结点 |
+| 5 | 2 | $1\to 2\to 3\to 2\to 2$ | 第 5 个结点 |
+| 6 | 4 | $1\to 2\to 3\to 2\to 2\to 4$ | 4 |
 
 4. `display` 用 do-while 走一圈，每个数前打一个空格，最后换行，所以第一行是 `Output 1:  1 2 3 2 2 4`（冒号后两个空格）。
 5. `test` 是双重循环：外层 `current` 依次指每个结点；内层 `index` 从 `current.next` 扫到回到 head；`temp` 始终是 index 的前驱。命中时 `temp.next = index.next` 跨过 index 但 `temp` 不动，未命中才 `temp = index`。
@@ -730,11 +730,11 @@ There are two spaces after each colon: one from the label and one from display. 
 
 | 外层 current | 内层扫描 | 命中 | 改链 | 环（从 head） |
 |---|---|---|---|---|
-| 1 | 2, 3, 2, 2, 4 均不等 | 无 | 无 | 1 -> 2 -> 3 -> 2 -> 2 -> 4 |
-| 2（第一个 2） | 3 不等；第 4 个结点 2 相等 | 第 1 次 | 3.next = 第 5 个结点 | 1 -> 2 -> 3 -> 2 -> 4 |
-| 2（续） | 第 5 个结点 2 相等 | 第 2 次 | 3.next = 4 | 1 -> 2 -> 3 -> 4 |
-| 3 | 4 不等 | 无 | 无 | 1 -> 2 -> 3 -> 4 |
-| 4 | 下一个是 head，退出 | — | — | 1 -> 2 -> 3 -> 4 |
+| 1 | 2, 3, 2, 2, 4 均不等 | 无 | 无 | $1\to 2\to 3\to 2\to 2\to 4$ |
+| 2（第一个 2） | 3 不等；第 4 个结点 2 相等 | 第 1 次 | 3.next = 第 5 个结点 | $1\to 2\to 3\to 2\to 4$ |
+| 2（续） | 第 5 个结点 2 相等 | 第 2 次 | 3.next = 4 | $1\to 2\to 3\to 4$ |
+| 3 | 4 不等 | 无 | 无 | $1\to 2\to 3\to 4$ |
+| 4 | 下一个是 head，退出 | — | — | $1\to 2\to 3\to 4$ |
 
 7. 外层走到 4 时 `current.next == head` 成立，do-while 结束，第二行是 `Output 2:  1 2 3 4`。两次删除都从同一个 temp（结点 3）出发，第二次删的是刚接上的新后继——这正是「删除后 temp 不前进」的用法（对比 03.5）。
 
@@ -760,16 +760,16 @@ There are two spaces after each colon: one from the label and one from display. 
 ### 变体
 
 - 带头结点的循环链表：终止条件 `curr.next == head`（head 是哑结点），空表条件是 `head.next == head`。
-- 约瑟夫环：每数 m 个删一个，链表模拟 O(nm)，或递推公式 O(n)（见附录）。
-- 只给尾指针的循环单链表：头就是 `tail.next`，头插尾插都 O(1)——与 03.8 的 G 1(2) 对照，那里是线性表。
+- 约瑟夫环：每数 m 个删一个，链表模拟 $O(nm)$，或递推公式 $O(n)$（见附录）。
+- 只给尾指针的循环单链表：头就是 `tail.next`，头插尾插都 $O(1)$——与 03.8 的 G 1(2) 对照，那里是线性表。
 
 ## 题型 03.8 链表操作的复杂度
 
 ### 识别特征
 
-- 给一段类定义（`first`/`last`/`N`，或只有 `tail`），问五个操作的 worst-case，选项固定 O(1)、O(log N)、O(N)、O(N log N)、O(N²)。
+- 给一段类定义（`first`/`last`/`N`，或只有 `tail`），问五个操作的 worst-case，选项固定 $O(1)$、$O(\log N)$、$O(N)$、$O(N\log N)$、$O(N^2)$。
 - 或单问一个：「数元素要多久」「哪个操作最快」「只有尾指针哪个做不到」。
-- 采分点不是背表，而是看类里存了哪些引用：有 `last` 才能 O(1) 删尾，没有 `prev` 就删不了前驱。
+- 采分点不是背表，而是看类里存了哪些引用：有 `last` 才能 $O(1)$ 删尾，没有 `prev` 就删不了前驱。
 
 ### 原题
 
@@ -790,7 +790,7 @@ public class LinkedList<Item> {
 }
 ```
 
-Give the best estimates of the worst-case running times (3 marks each), choosing from O(1), O(log N), O(N), O(N log N), and O(N2).
+Give the best estimates of the worst-case running times (3 marks each), choosing from $O(1)$, $O(\log N)$, $O(N)$, $O(N\log N)$, and $O(N^2)$.
 
 (1) addFirst(item): insert at the beginning.
 (2) get(i): return the item at position i.
@@ -802,23 +802,23 @@ Give the best estimates of the worst-case running times (3 marks each), choosing
 
 > **同组**：H 1(5)（2 分，p7）Which operation typically runs the fastest? A. Searching for an element in a singly linked list. B. Computing the hash value for a given input. C. Searching for a value in a BST. D. Emptying all elements from a stack.
 
-> D 1(2)（3 分，p20）How long does it take to count the elements in a singly linked list of n elements? A. O(1) B. O(n) C. O(log n) D. O(n2)
+> D 1(2)（3 分，p20）How long does it take to count the elements in a singly linked list of n elements? A. $O(1)$ B. $O(n)$ C. $O(\log n)$ D. $O(n^2)$
 
-> G 1(2)（3 分，p30）For a singly linked list, only a reference to the tail is available. Which operation is NOT possible in O(1)? A. Insert a new node at the tail. B. Delete the node before the tail. C. Update the tail data. D. Check whether the tail is null.
+> G 1(2)（3 分，p30）For a singly linked list, only a reference to the tail is available. Which operation is NOT possible in $O(1)$? A. Insert a new node at the tail. B. Delete the node before the tail. C. Update the tail data. D. Check whether the tail is null.
 
 ### 官方答案
 
 | Operation | Worst-case time | Reason |
 |---|---|---|
-| addFirst(item) | O(1) | Update first and a few links. |
-| get(i) | O(N) | Traverse to an arbitrary position. |
-| set(i,item) | O(N) | Locate the node, then assign. |
-| removeLast() | O(1) | Use last and its previous link. |
-| contains(item) | O(N) | May inspect every item. |
+| addFirst(item) | $O(1)$ | Update first and a few links. |
+| get(i) | $O(N)$ | Traverse to an arbitrary position. |
+| set(i,item) | $O(N)$ | Locate the node, then assign. |
+| removeLast() | $O(1)$ | Use last and its previous link. |
+| contains(item) | $O(N)$ | May inspect every item. |
 
-With both endpoints, indexed access can start from the nearer end, taking Θ(min(i, N-1-i) + 1) time; the worst case is still linear.
+With both endpoints, indexed access can start from the nearer end, taking $\Theta(\min(i,N-1-i)+1)$ time; the worst case is still linear.
 
-**H 1(5)**：**B**. Hashing a machine-word key typically takes O(1) time. Linked-list search and removing every stack item take O(N), and balanced-BST search takes O(log N).
+**H 1(5)**：**B**. Hashing a machine-word key typically takes $O(1)$ time. Linked-list search and removing every stack item take $O(N)$, and balanced-BST search takes $O(\log N)$.
 
 **D 1(2)**：**B**. Without a stored size field, every node must be visited once.
 
@@ -831,39 +831,39 @@ With both endpoints, indexed access can start from the nearer end, taking Θ(min
 
 | 操作 | 要不要遍历 | 用到的指针 | 改几条链 | 答案 |
 |---|---|---|---|---|
-| addFirst | 否 | first | 2–3 | O(1) |
-| get(i) | 是，从头或尾走近的一端 | first、last | 0 | O(N) |
-| set(i,item) | 是，先定位再赋值 | first、last | 0（只改 item） | O(N) |
-| removeLast | 否 | last、last.prev | 2 | O(1) |
-| contains | 是，最坏走完 | first | 0 | O(N) |
+| addFirst | 否 | first | 2–3 | $O(1)$ |
+| get(i) | 是，从头或尾走近的一端 | first、last | 0 | $O(N)$ |
+| set(i,item) | 是，先定位再赋值 | first、last | 0（只改 item） | $O(N)$ |
+| removeLast | 否 | last、last.prev | 2 | $O(1)$ |
+| contains | 是，最坏走完 | first | 0 | $O(N)$ |
 
-3. get 不是 O(1)：链表没有地址算术，第 i 个只能一个个走；从近端出发只省常数，i 接近 N/2 时仍是 Θ(N)。
-4. removeLast 是 O(1)：`last.prev` 直接拿到前驱，改 `last.prev.next = null`、`last = last.prev`、`N--`。
-5. 三个单问：D 1(2) 类里没有 size 字段，数元素只能走一遍，O(n)；G 1(2) 只有 tail，尾插 O(1)、改 data O(1)、判空 O(1)，删前驱既无 prev 又回不到 head，所以 B 不行；H 1(5) 哈希 O(1) 快于 BST 的 O(log N)，更快于链表与清栈的 O(N)。
+3. get 不是 $O(1)$：链表没有地址算术，第 i 个只能一个个走；从近端出发只省常数，i 接近 $N/2$ 时仍是 $\Theta(N)$。
+4. removeLast 是 $O(1)$：`last.prev` 直接拿到前驱，改 `last.prev.next = null`、`last = last.prev`、`N--`。
+5. 三个单问：D 1(2) 类里没有 size 字段，数元素只能走一遍，$O(n)$；G 1(2) 只有 tail，尾插 $O(1)$、改 data $O(1)$、判空 $O(1)$，删前驱既无 prev 又回不到 head，所以 B 不行；H 1(5) 哈希 $O(1)$ 快于 BST 的 $O(\log N)$，更快于链表与清栈的 $O(N)$。
 
 ### 答案复盘
 
 | 答案里的这一行 | 背后的规则 | 为什么不用别的方法 |
 |---|---|---|
-| removeLast 给 O(1) | 双向表加 last 指针，前驱可直接取 | 单链表删尾要先 O(N) 找前驱，这是本题与变体的分界 |
-| get/set 给 O(N) | 按下标访问必须走链 | 不能因为「双向」就答 O(1)：双向只省常数，不省数量级 |
-| contains 给 O(N) | 最坏要比较每个 item | 不能答 O(log N)：链表无序，没法二分 |
+| removeLast 给 $O(1)$ | 双向表加 last 指针，前驱可直接取 | 单链表删尾要先 $O(N)$ 找前驱，这是本题与变体的分界 |
+| get/set 给 $O(N)$ | 按下标访问必须走链 | 不能因为「双向」就答 $O(1)$：双向只省常数，不省数量级 |
+| contains 给 $O(N)$ | 最坏要比较每个 item | 不能答 $O(\log N)$：链表无序，没法二分 |
 | G 1(2) 选 B | 没有 prev 就没有前驱 | 不能选 A：只有 tail 也能尾插 |
 
 ### 易错点
 
-1. 看到「双向链表」就把 get 答成 O(1)——双向只让你从近端出发，仍是 O(N)。
-2. removeLast 答 O(N)——忘了 `last.prev`；题目改成单链表才是 O(N)。
-3. 把 set 当成「只改值不遍历」——先定位再赋值，定位是 O(N)。
-4. 在选项里挑 O(N log N) 或 O(N²)——链表操作没有排序、没有嵌套循环，这两档不会出现。
-5. D 1(2) 选 O(1)——假定有 size 字段，题干只说 "n elements"，没给 N。
+1. 看到「双向链表」就把 get 答成 $O(1)$——双向只让你从近端出发，仍是 $O(N)$。
+2. removeLast 答 $O(N)$——忘了 `last.prev`；题目改成单链表才是 $O(N)$。
+3. 把 set 当成「只改值不遍历」——先定位再赋值，定位是 $O(N)$。
+4. 在选项里挑 $O(N\log N)$ 或 $O(N^2)$——链表操作没有排序、没有嵌套循环，这两档不会出现。
+5. D 1(2) 选 $O(1)$——假定有 size 字段，题干只说 "n elements"，没给 N。
 
 ### 变体
 
-- 单链表只有 head：addFirst O(1)，addLast O(N)，removeLast O(N)，get/set/contains O(N)。
-- 单链表只有 tail（线性、null 结尾）：尾插 O(1)，头插与删前驱都不可达；若是循环表，`tail.next` 就是 head，头尾操作都 O(1)。
-- 加一个「值到结点」的哈希表（LRU 结构）：contains 期望 O(1)，删除已知结点 O(1)。
-- 问「数元素」但类里有 N 字段：O(1)，直接返回 N——这是 D 1(2) 最常设的陷阱。
+- 单链表只有 head：addFirst $O(1)$，addLast $O(N)$，removeLast $O(N)$，get/set/contains $O(N)$。
+- 单链表只有 tail（线性、null 结尾）：尾插 $O(1)$，头插与删前驱都不可达；若是循环表，`tail.next` 就是 head，头尾操作都 $O(1)$。
+- 加一个「值到结点」的哈希表（LRU 结构）：contains 期望 $O(1)$，删除已知结点 $O(1)$。
+- 问「数元素」但类里有 N 字段：$O(1)$，直接返回 N——这是 D 1(2) 最常设的陷阱。
 
 ## 题型 03.9 链表与数组的取舍
 
@@ -871,7 +871,7 @@ With both endpoints, indexed access can start from the nearer end, taking Θ(min
 
 - 关键词 "advantages of a linked list over an array"、"compare ... memory allocation and random-access efficiency"。
 - 5–6 分简答，或 2 分「哪个不是链表的优点」。
-- 采分点四条：连续与离散、O(1) 下标与 O(N)、插入删除是否搬元素、指针的额外空间。
+- 采分点四条：连续与离散、$O(1)$ 下标与 $O(N)$、插入删除是否搬元素、指针的额外空间。
 
 ### 原题
 
@@ -885,25 +885,25 @@ Describe advantages of a linked list over an array.
 
 ### 官方答案
 
-A linked list can grow or shrink by allocating individual nodes; it does not need contiguous storage. Insertion or deletion at a known suitable node/predecessor takes O(1) pointer updates, without shifting the remaining elements. This advantage excludes the time needed to locate that position. Lists incur pointer overhead and have slower indexed access than arrays.
+A linked list can grow or shrink by allocating individual nodes; it does not need contiguous storage. Insertion or deletion at a known suitable node/predecessor takes $O(1)$ pointer updates, without shifting the remaining elements. This advantage excludes the time needed to locate that position. Lists incur pointer overhead and have slower indexed access than arrays.
 
-**G 2(3)**：An ordinary array uses contiguous storage and gives O(1) indexed access. Growing a fixed allocation typically requires a larger allocation and copying (dynamic arrays hide this through resizing). Linked-list nodes are allocated separately and may be scattered in memory; they can be added/removed without moving all elements, but require pointer overhead. Indexed list access requires a traversal and is O(n) in the worst case. A known-node insertion/deletion can be constant time when the required predecessor/reference is available.
+**G 2(3)**：An ordinary array uses contiguous storage and gives $O(1)$ indexed access. Growing a fixed allocation typically requires a larger allocation and copying (dynamic arrays hide this through resizing). Linked-list nodes are allocated separately and may be scattered in memory; they can be added/removed without moving all elements, but require pointer overhead. Indexed list access requires a traversal and is $O(n)$ in the worst case. A known-node insertion/deletion can be constant time when the required predecessor/reference is available.
 
 ### 解题步骤
 
 1. 先答存储：数组是一整块连续内存；链表结点各自分配，靠指针串起来。
-2. 再答扩容：数组满要重新申请并拷贝 O(n) 个元素；链表加一个结点 O(1)（忽略分配器开销）。
-3. 再答插入删除：已知位置时链表改常数条指针 O(1)，数组要搬 O(n) 个元素。
-4. 再答访问：数组下标 O(1)；链表要遍历，O(n)。
+2. 再答扩容：数组满要重新申请并拷贝 $O(n)$ 个元素；链表加一个结点 $O(1)$（忽略分配器开销）。
+3. 再答插入删除：已知位置时链表改常数条指针 $O(1)$，数组要搬 $O(n)$ 个元素。
+4. 再答访问：数组下标 $O(1)$；链表要遍历，$O(n)$。
 5. 最后补代价：每结点多 1–2 个指针，缓存局部性差，不能二分。5 分题写「三条优点加一句代价」正好。
 6. 用两列表收束：
 
 | 维度 | 数组 | 链表 |
 |---|---|---|
 | 内存布局 | 连续 | 离散，结点各自分配 |
-| 扩容 | 重新分配 + 拷贝 O(n) | 单结点分配 O(1) |
-| 按下标访问 | O(1) | O(n) |
-| 已知位置插入/删除 | O(n) 搬元素 | O(1) 改指针 |
+| 扩容 | 重新分配 + 拷贝 $O(n)$ | 单结点分配 $O(1)$ |
+| 按下标访问 | $O(1)$ | $O(n)$ |
+| 已知位置插入/删除 | $O(n)$ 搬元素 | $O(1)$ 改指针 |
 | 额外空间 | 无（可能有预留空位） | 每结点 1–2 个指针 |
 | 缓存局部性 | 好 | 差 |
 | 二分查找 | 可以 | 不可以（除非跳表） |
@@ -915,24 +915,24 @@ A linked list can grow or shrink by allocating individual nodes; it does not nee
 | 答案里的这一行 | 背后的规则 | 为什么不用别的方法 |
 |---|---|---|
 | "grow or shrink by allocating individual nodes" | 链表按需增长，无预留 | 不能说「链表一定省内存」：指针反而更费 |
-| "insertion/deletion ... O(1)" | 前提是已知位置或已知前驱 | 不写前提会被扣分：找位置本身是 O(n) |
+| "insertion/deletion ... $O(1)$" | 前提是已知位置或已知前驱 | 不写前提会被扣分：找位置本身是 $O(n)$ |
 | "does not need contiguous storage" | 离散分配，不要求连续空间 | 数组扩容失败常因找不到连续大块，这正是链表的长处 |
-| "slower indexed access" | 没有地址算术，只能走链 | 不能答「链表也能 O(1) 随机访问」 |
+| "slower indexed access" | 没有地址算术，只能走链 | 不能答「链表也能 $O(1)$ 随机访问」 |
 
 ### 易错点
 
-1. 只写「链表插入快」不写前提——5 分题丢一半；插入前找位置是 O(n)。
+1. 只写「链表插入快」不写前提——5 分题丢一半；插入前找位置是 $O(n)$。
 2. 说「链表省内存」——每结点多 1–2 个指针，通常更费；这是最常设的错误选项。
 3. 只列优点不提代价——用一句点出 trade-off，否则像背书。
-4. 把「动态数组」当成链表——Java 的 ArrayList 扩容是 O(n) 拷贝，不是 O(1)。
+4. 把「动态数组」当成链表——Java 的 ArrayList 扩容是 $O(n)$ 拷贝，不是 $O(1)$。
 5. 不分维度——G 2(3) 明确问了 allocation 与 random access 两块，混着写只拿一半。
 
 ### 变体
 
-- 问「数组相对链表的优点」：反过来答——O(1) 随机访问、无指针开销、缓存友好、可二分。
+- 问「数组相对链表的优点」：反过来答——$O(1)$ 随机访问、无指针开销、缓存友好、可二分。
 - 问「什么时候该用链表」：频繁在已知位置插入删除、大小不可预知、不需要随机访问。
-- 问「Java 的 ArrayList 与 LinkedList」：前者动态数组（扩容拷贝），后者双向链表（get O(n)，头尾 O(1)）。
-- 问「LRU 缓存」：哈希表加双向链表，get/put 都 O(1)，是本题的高分延伸。
+- 问「Java 的 ArrayList 与 LinkedList」：前者动态数组（扩容拷贝），后者双向链表（get $O(n)$，头尾 $O(1)$）。
+- 问「LRU 缓存」：哈希表加双向链表，get/put 都 $O(1)$，是本题的高分延伸。
 
 ## 附：双指针与环的五个模板（11 套卷未出，防备考）
 
@@ -949,7 +949,7 @@ while (fast != null && fast.next != null) {
 // 奇数个：slow 指向正中；偶数个：slow 指向后中点（想取前中点，fast 初值设 head.next）
 ```
 
-时间 O(n)、空间 O(1)。用途：链表归并排序的切分点、判断回文（后半段反转后与前半段比较）。
+时间 $O(n)$、空间 $O(1)$。用途：链表归并排序的切分点、判断回文（后半段反转后与前半段比较）。
 
 ### 2. 倒数第 k 个
 
@@ -980,7 +980,7 @@ while (slow != fast) { slow = slow.next; fast = fast.next; }
 return slow;                                          // 环入口
 ```
 
-设头到入口为 a、入口到相遇点为 b、环长为 L。慢走 a+b，快走 a+b+kL，且快是慢的两倍，得 a = (k-1)L + (L-b)，所以从头和从相遇点同速走，一定在入口相遇。
+设头到入口为 $a$、入口到相遇点为 $b$、环长为 $L$。慢走 $a+b$，快走 $a+b+kL$，且快是慢的两倍，得 $a=(k-1)L+(L-b)$，所以从头和从相遇点同速走，一定在入口相遇。
 
 ### 4. 两个链表的交点（Y 形）
 
@@ -993,7 +993,7 @@ while (p != q) {
 return p;   // 交点，或 null
 ```
 
-两人走完自己的表再走对方的表，总路程都是 a+b+c，必然同时到达交点；无交点时同时变成 null。
+两人走完自己的表再走对方的表，总路程都是 $a+b+c$，必然同时到达交点；无交点时同时变成 null。
 
 ### 5. 约瑟夫环
 
@@ -1006,6 +1006,6 @@ for (i = 2; i <= n; i++)
 return last + 1        // 编号从 1 开始
 ```
 
-递推 O(n)、O(1)。若要输出删除顺序，用循环链表模拟：`prev.next = current.next`，每轮走 m-1 步，O(nm)。
+递推 $O(n)$、$O(1)$。若要输出删除顺序，用循环链表模拟：`prev.next = current.next`，每轮走 $m-1$ 步，$O(nm)$。
 
 > **易错**：快指针写 `fast.next.next` 之前必须判 `fast.next != null`；无环时 `slow == fast` 只可能发生在起点（都等于 head），所以循环里要先各走一步再比较。

@@ -53,7 +53,7 @@ BST 的题面不一定出现「binary search tree」四个字：它可能是一�
 
 ## 一条通式与一张归纳表
 
-**通式（做题流程）**：1. 先定任务：画树、读序、判性质、算复杂度。2. 画树：第一个键为根；之后每个键从根开始比，小于走左，大于走右，走到空位挂上。3. 删除：0/1 个孩子直接接；2 个孩子选后继（右子树一路向左）或前驱（左子树一路向右），复制键，再删除替代结点。4. 自检：中序必须升序；结点数 = 原数 ± 操作数；每个结点落在祖先给的区间内。5. 算复杂度：先写 $O(h)$，再代 $h_{\min}=\lceil\log_2(n+1)\rceil-1$ 与 $h_{\max}=n-1$。
+**通式（做题流程）**：1. 先定任务：画树、读序、判性质、算复杂度。2. 画树：第一个键为根；之后每个键从根开始比，小于走左，大于走右，走到空位挂上。3. 删除：0/1 个孩子直接接；2 个孩子选后继（右子树一路向左）或前驱（左子树一路向右），复制键，再删除替代结点。4. 自检：中序必须升序；结点数 $=$ 原数 $\pm$ 操作数；每个结点落在祖先给的区间内。5. 算复杂度：先写 $O(h)$，再代 $h_{\min}=\lceil\log_2(n+1)\rceil-1$ 与 $h_{\max}=n-1$。
 
 **归纳表（拿到题先对号）**：
 
@@ -83,27 +83,27 @@ BST 的题面不一定出现「binary search tree」四个字：它可能是一�
 > **同题**：22SU 1(1)（2 分，p1）——题干与选项相同，仅排版空格不同。
 
 (1) What is the typical complexity of searching for an element in a balanced BST?
-A. O(1)
-B. O(log n)
-C. O(n)
-D. O(n log n)
+A. $O(1)$
+B. $O(\log n)$
+C. $O(n)$
+D. $O(n\log n)$
 
 > **来源**：E 1(5)（3 分 · p23）
 > **同题**：G 1(9)（3 分，p31）——选项措辞从 "and" 换成逗号，答案相同。
 
 (5) What are the best-case and worst-case complexities of inserting a key into an ordinary BST with n nodes?
-A. O(1), O(log n)
-B. O(1), O(n)
-C. O(log n), O(log n)
-D. O(log n), O(n)
+A. $O(1)$, $O(\log n)$
+B. $O(1)$, $O(n)$
+C. $O(\log n)$, $O(\log n)$
+D. $O(\log n)$, $O(n)$
 
 > **来源**：F 1(5)（2 分 · p26）
 
 (5) Which statement is true?
 A. Preorder and postorder always determine a binary tree.
 B. A BST cannot be reconstructed from its postorder traversal.
-C. BST insertion has worst-case time O(log n).
-D. BST deletion has average-case time O(log n).
+C. BST insertion has worst-case time $O(\log n)$.
+D. BST deletion has average-case time $O(\log n)$.
 
 > **来源**：F 2Q1(b)（5 分 · p26）
 
@@ -160,7 +160,7 @@ D. BST deletion has average-case time O(log n).
 
 > **来源**：23JA 3(1)（4 分 · PDF p3）（原卷无答案，以下为自推并已验证）
 
-1) [4 marks] For a given array A = [ 6, 32, 29, 28, 34, 11, 3, 2, 1, 33, 30, 45], Please draw the final binary search tree based on the given order of A.
+1) [4 marks] For a given array $A = [6, 32, 29, 28, 34, 11, 3, 2, 1, 33, 30, 45]$, Please draw the final binary search tree based on the given order of $A$.
 
 > **来源**：23JA 1(6)（3 分 · p3）
 > **同题**：E 1(9)（3 分，p24）——插入序列与四个选项完全相同。
@@ -274,7 +274,7 @@ Successor 16 replaces 15:
 16: L=6, R=20       6: L=3, R=12        12: L=10, R=13
 10: L=7             20: L=18, R=23      3,7,13,18,23: leaf
 ```
-Insert 14 (path 16→6→12→13; 14 becomes 13's right child):
+Insert 14 (path $16\to 6\to 12\to 13$; 14 becomes 13's right child):
 
 ```text
 16: L=6, R=20       6: L=3, R=12        12: L=10, R=13
@@ -286,7 +286,7 @@ Predecessor 13 replaces 15:
 13: L=6, R=16       6: L=3, R=12        12: L=10
 10: L=7             16: R=20            20: L=18, R=23
 ```
-Insert 14 (path 13→16; 14 becomes 16's left child):
+Insert 14 (path $13\to 16$; 14 becomes 16's left child):
 
 ```text
 13: L=6, R=16       6: L=3, R=12        12: L=10
@@ -371,7 +371,7 @@ Delete root 5, predecessor 4 replaces it:
 ### 解题步骤
 
 1. 先把起始树抄成边表，每个结点一行，标清 L/R；不要只盯着图。
-2. 插入：从根写下比较路径，最后一个空位挂上。D 插 14 走 15→6→12→13，14 是 13 的右孩子；E 插 11 走 15→6→12→10，11 是 10 的右孩子；G 插 17 走 15→16→20→18，17 是 18 的左孩子。
+2. 插入：从根写下比较路径，最后一个空位挂上。D 插 14 走 $15\to 6\to 12\to 13$，14 是 13 的右孩子；E 插 11 走 $15\to 6\to 12\to 10$，11 是 10 的右孩子；G 插 17 走 $15\to 16\to 20\to 18$，17 是 18 的左孩子。
 3. 删除 0/1 个孩子：让父指针跨过被删结点；叶直接把父指针置空，一个孩子由孩子顶替。
 4. 删除 2 个孩子：后继 = 右子树一路向左的终点；把它的键抄到被删结点，再在右子树删它（它没有左孩子）。前驱 = 左子树一路向右的终点；同样抄键再删（它没有右孩子）。
 5. 每次删除后中序自检：键少一个、仍升序。两孩子题写「两种都合法」，并分别画出。
@@ -450,7 +450,7 @@ Delete root 5, predecessor 4 replaces it:
 | delete | $\Theta(1)$ | $\Theta(n)$ | $\Theta(\log n)$ | 根为叶或根只有一个孩子 / 先找再找后继 |
 | build $n$ 次插入 | $\Theta(n\log n)$ | $\Theta(n^2)$ | — | 随机顺序 / 有序顺序 |
 
-> **验证**：官方解答 p36–37 原文逐句对照；23JA 3(2) 用「$n$ 次插入 × 每次 $O(\log n)$」复算，并用链式输入 $1,\dots,n$ 得到 $n(n-1)/2=\Theta(n^2)$。
+> **验证**：官方解答 p36–37 原文逐句对照；23JA 3(2) 用「$n$ 次插入 $\times$ 每次 $O(\log n)$」复算，并用链式输入 $1,\dots,n$ 得到 $n(n-1)/2=\Theta(n^2)$。
 
 ### 易错点
 
@@ -553,7 +553,7 @@ void find_K_smallest(BSTNode root) {
 7. [10 marks] Given a binary search tree with root node T, find which value is the median value, and delete that value. Assume that for each node p, we can access its left child and right child by p.leftChild and p.rightChild respectively, and access its key value by p.key.
 
 (1) [5 marks] Design an algorithm to solve the above problem and show its main steps.
-(2) [5 marks] Use O notation to analyze the time complexity of your algorithm. Your bound should be as tight as possible (as if you are using Θ notation).
+(2) [5 marks] Use $O$ notation to analyze the time complexity of your algorithm. Your bound should be as tight as possible (as if you are using $\Theta$ notation).
 
 ### 官方答案
 
@@ -632,13 +632,13 @@ Example: keys $20,10,30,5,15,25,35$, $n=7$, $k=4$. Inorder is $5,10,15,20,25,30,
 
 > **来源**：H 7（10 分 · p10）
 
-Starting with an empty ordinary BST, give an insertion order for the keys A, B, C, D, E, F, G that minimizes the tree height. Assume A < B < C < D < E < F < G and no balancing operations.
+Starting with an empty ordinary BST, give an insertion order for the keys A, B, C, D, E, F, G that minimizes the tree height. Assume $A\lt B\lt C\lt D\lt E\lt F\lt G$ and no balancing operations.
 
-> **同题**：22SU 7（10 分 · p5），措辞略异："The height of a binary search tree (BST) depends on the order in which the keys are inserted into a tree if no balancing operation is performed. Given an initially empty BST, in what order will you insert the keys A, B, C, D, E, F, G so that the height of the BST is minimal. Note: the keys are in alphabetic order, i.e., A < B < C < D < E < F < G."
+> **同题**：22SU 7（10 分 · p5），措辞略异："The height of a binary search tree (BST) depends on the order in which the keys are inserted into a tree if no balancing operation is performed. Given an initially empty BST, in what order will you insert the keys A, B, C, D, E, F, G so that the height of the BST is minimal. Note: the keys are in alphabetic order, i.e., $A\lt B\lt C\lt D\lt E\lt F\lt G$."
 
 > **来源**：D 6(2)（5 分 · p22）
 
-(2) [5] Given n = 2d −1 distinct integer keys, where d is a positive integer, build a complete BST with every level full. Give pseudocode.
+(2) [5] Given $n=2d-1$ distinct integer keys, where $d$ is a positive integer, build a complete BST with every level full. Give pseudocode.
 
 *原卷 PDF 的上标丢失，$2d-1$ 应为 $2^d-1$；官方解答也按 $2^d-1$ 推导。*
 
@@ -666,7 +666,7 @@ When $n=2^d-1$, the median leaves exactly $2^{d-1}-1$ keys on each side; recursi
 2. 选根：升序键的中位数 D；D 左边 A,B,C，右边 E,F,G，各 3 个。
 3. 递归：左半中位数 B，右半中位数 F；再下一层 A、C、E、G。
 4. 写插入顺序：目标树的先序（父在子前）即可，如 D,B,F,A,C,E,G；不要写 A,B,C,D,E,F,G。
-5. D 6(2)：先 `sort`，再 `build(lo,hi)` 取 `mid=floor((lo+hi)/2)`；递归左右。
+5. D 6(2)：先 `sort`，再 `build(lo,hi)` 取 $\mathrm{mid}=\lfloor(\mathrm{lo}+\mathrm{hi})/2\rfloor$；递归左右。
 6. 验证：中序升序；每个结点的左右子树结点数差不超过 1；$n=2^d-1$ 时所有层满。
 
 ### 答案复盘
@@ -876,18 +876,18 @@ private Node mystery(Node x, Key key, Node best) {
     else return x;
 }
 ```
-where `a.compareTo(b)` returns −1 if a < b, 1 if a > b and 0 otherwise. What does `func(key)` return. Assume key is a data type value of the specified type and not null.
+where `a.compareTo(b)` returns $-1$ if $a\lt b$, $1$ if $a\gt b$ and $0$ otherwise. What does `func(key)` return. Assume key is a data type value of the specified type and not null.
 
-A. Predecessor: the largest key in the symbol table < the search key.
-B. Floor: the smallest key in the symbol table ≤ the search key.
-C. Ceiling: the smallest key in the symbol table ≥ the search key.
-D. Successor: the smallest key in the symbol table > the search key.
+A. Predecessor: the largest key in the symbol table $\lt$ the search key.
+B. Floor: the smallest key in the symbol table $\le$ the search key.
+C. Ceiling: the smallest key in the symbol table $\ge$ the search key.
+D. Successor: the smallest key in the symbol table $\gt$ the search key.
 
 ### 官方答案
 
 （原卷无答案，以下为自推并已验证）
 
-**C. Ceiling: the smallest key in the symbol table ≥ the search key.**
+**C. Ceiling: the smallest key in the symbol table $\ge$ the search key.**
 
 The invariant is: `best` is the smallest key seen so far that is $\ge$ the target. When `cmp < 0`, the current node `x` is greater than the target, so it is a new candidate and becomes `best`; when `cmp > 0`, `x` is too small and the search goes right without changing `best`; when `cmp == 0`, `x` is exactly the target and is returned immediately.
 
@@ -895,12 +895,12 @@ Example tree: `20(L=10(L=5,R=15(L=12,R=17)), R=30(L=25,R=35))`.
 
 | key | search path | returns | note |
 |---|---|---|---|
-| 13 | 20 → 10 → 15 → 12 | 15 | smallest key ≥ 13 |
-| 6 | 20 → 10 → 5 | 10 | smallest key ≥ 6 |
-| 12 | 20 → 10 → 15 → 12 | 12 | exact hit, returns itself |
-| 36 | 20 → 30 → 35 | null | no key ≥ 36 |
+| 13 | $20\to 10\to 15\to 12$ | 15 | smallest key $\ge 13$ |
+| 6 | $20\to 10\to 5$ | 10 | smallest key $\ge 6$ |
+| 12 | $20\to 10\to 15\to 12$ | 12 | exact hit, returns itself |
+| 36 | $20\to 30\to 35$ | null | no key $\ge 36$ |
 
-Why not the others: predecessor would return 12 for key 13; successor (strictly greater) would return 15 for key 13 but 15 for key 12 as well, while the code returns 12 on an exact hit, so it is ceiling (≥), not successor (>).
+Why not the others: predecessor would return 12 for key 13; successor (strictly greater) would return 15 for key 13 but 15 for key 12 as well, while the code returns 12 on an exact hit, so it is ceiling ($\ge$), not successor ($\gt$).
 
 ### 解题步骤
 
@@ -909,29 +909,29 @@ Why not the others: predecessor would return 12 for key 13; successor (strictly 
    - `key > x.key`：`x` 太小，不更新 `best`，向右走。
    - `key == x.key`：`x` 就是答案，直接返回。
 2. 走到 `null` 时返回 `best`；`best` 仍为 `null` 说明树中所有键都小于 key。
-3. 用具体数字跑三例：13→15、12→12、36→null；确认「≥」而不是「>」。
+3. 用具体数字跑三例：$13\to 15$、$12\to 12$、$36\to\text{null}$；确认「$\ge$」而不是「$\gt$」。
 4. 对照选项：A 是小于、B 的 floor 定义写反、D 是严格大于；只有 C 匹配。
 
 ### 答案复盘
 
-| 选项 | 定义 | key=13 应返回 | 代码实际 | 判定 |
+| 选项 | 定义 | $\mathrm{key}=13$ 应返回 | 代码实际 | 判定 |
 |---|---|---|---|---|
-| A predecessor | largest < key | 12 | 15 | 错 |
-| B floor | largest ≤ key（标准；题干写成 smallest ≤，定义本身有误） | 12 | 15 | 错 |
-| C ceiling | smallest ≥ key | 15 | 15 | 对 |
-| D successor | smallest > key | 15 | 15（但 key=12 时返回 12，D 会返回 15） | 错 |
+| A predecessor | largest $\lt$ key | 12 | 15 | 错 |
+| B floor | largest $\le$ key（标准；题干写成 smallest $\le$，定义本身有误） | 12 | 15 | 错 |
+| C ceiling | smallest $\ge$ key | 15 | 15 | 对 |
+| D successor | smallest $\gt$ key | 15 | 15（但 $\mathrm{key}=12$ 时返回 12，D 会返回 15） | 错 |
 
 > **验证**：手算上述 4 个 key，返回值与 ceiling 定义一致；`_final_work/verify/ch09-bst.py` 的 `insert` 可重建该树，`inorder` 为 `[5,10,12,15,17,20,25,30,35]`。
 
 ### 易错点
 
 1. 看到「向左走」就以为是 predecessor → 向左走时当前结点比 key 大，记录的是 ceiling 候选。
-2. 把 ceiling 与 successor 混为一谈 → ceiling 允许等于（`≥`），successor 严格大于（`>`）；命中时返回自身。
+2. 把 ceiling 与 successor 混为一谈 → ceiling 允许等于（$\ge$），successor 严格大于（$\gt$）；命中时返回自身。
 3. 把 floor 与 ceiling 混为一谈 → floor 是「小于等于」中最大的，方向相反。
 
 ### 变体
 
 - 求 predecessor → `cmp > 0` 时更新 `best`，向右走；命中时也要找左子树最大（严格小于）。
-- 求 floor（largest ≤）→ predecessor 加「命中返回自身」。
+- 求 floor（largest $\le$）→ predecessor 加「命中返回自身」。
 - 求 successor 且带 parent 指针 → 命中后右子树最左，否则向上找第一个「从左转上来」的祖先。
-- 求 successor（strict >）→ 命中时去右子树最左，而不是返回自身。
+- 求 successor（strict $\gt$）→ 命中时去右子树最左，而不是返回自身。
