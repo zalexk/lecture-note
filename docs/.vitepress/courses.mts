@@ -89,6 +89,22 @@ export const courses: CourseEntry[] = [
         file: 'ln8-introduction-to-graphs',
       },
       {
+        text: 'LN9 图匹配（Graph Matching）',
+        file: 'ln9-graph-matching',
+      },
+      {
+        text: 'LN10 图着色（Graph Coloring）',
+        file: 'ln10-graph-coloring',
+      },
+      {
+        text: 'LN12 映射计数（Counting by Mapping）',
+        file: 'ln12-counting-by-mapping',
+      },
+      {
+        text: 'LN13 基数（Cardinality）',
+        file: 'ln13-cardinality',
+      },
+      {
         text: '00 总纲',
         file: 'final-00-overview',
         group: '期末题型大全（Final Question Types）',
