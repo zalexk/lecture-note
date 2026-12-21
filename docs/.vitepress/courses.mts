@@ -109,6 +109,86 @@ export const courses: CourseEntry[] = [
         file: 'ln13-cardinality',
       },
       {
+        text: '00 总览（Overview）',
+        file: 'review-00-overview',
+        group: '期末精华笔记（Final Review Notes）',
+      },
+      {
+        text: '01 命题逻辑与真值表（Propositional Logic）',
+        file: 'review-01-propositional-logic',
+        group: '期末精华笔记（Final Review Notes）',
+      },
+      {
+        text: '02 集合、幂集与容斥（Sets, Power Sets and Inclusion–Exclusion）',
+        file: 'review-02-sets-power-sets-inclusion-exclusion',
+        group: '期末精华笔记（Final Review Notes）',
+      },
+      {
+        text: '03 谓词逻辑与序关系（Predicate Logic and Order Relations）',
+        file: 'review-03-predicate-logic-and-order-relations',
+        group: '期末精华笔记（Final Review Notes）',
+      },
+      {
+        text: '04 数学归纳法（Mathematical Induction）',
+        file: 'review-04-mathematical-induction',
+        group: '期末精华笔记（Final Review Notes）',
+      },
+      {
+        text: '05 递归定义与递推关系（Recursive Definitions and Recurrences）',
+        file: 'review-05-recursive-definitions-and-recurrences',
+        group: '期末精华笔记（Final Review Notes）',
+      },
+      {
+        text: '06 整除、gcd 与素数（Divisibility, GCD and Primes）',
+        file: 'review-06-divisibility-gcd-and-primes',
+        group: '期末精华笔记（Final Review Notes）',
+      },
+      {
+        text: '07 模算术与欧拉定理（Modular Arithmetic and Euler’s Theorem）',
+        file: 'review-07-modular-arithmetic-and-euler',
+        group: '期末精华笔记（Final Review Notes）',
+      },
+      {
+        text: '08 双计数与组合恒等式（Double Counting and Combinatorial Identities）',
+        file: 'review-08-double-counting-and-identities',
+        group: '期末精华笔记（Final Review Notes）',
+      },
+      {
+        text: '09 星星棒、满射与鸽巢（Stars and Bars, Surjections and Pigeonhole）',
+        file: 'review-09-stars-and-bars-surjections-pigeonhole',
+        group: '期末精华笔记（Final Review Notes）',
+      },
+      {
+        text: '10 牌型计数与对称性（Poker Counting and Symmetry）',
+        file: 'review-10-poker-counting-and-symmetry',
+        group: '期末精华笔记（Final Review Notes）',
+      },
+      {
+        text: '11 图的基本概念与度序列（Graph Basics and Degree Sequences）',
+        file: 'review-11-graph-basics-and-degree-sequences',
+        group: '期末精华笔记（Final Review Notes）',
+      },
+      {
+        text: '12 树与连通性（Trees and Connectivity）',
+        file: 'review-12-trees-and-connectivity',
+        group: '期末精华笔记（Final Review Notes）',
+      },
+      {
+        text: '13 平面图与图着色（Planar Graphs and Colouring）',
+        file: 'review-13-planar-graphs-and-colouring',
+        group: '期末精华笔记（Final Review Notes）',
+      },
+      {
+        text: '14 匹配与稳定匹配（Matchings and Stable Matchings）',
+        file: 'review-14-matchings-and-stable-matchings',
+        group: '期末精华笔记（Final Review Notes）',
+      },
+      {
+        text: '15 基数与可数性（Cardinality and Countability）',
+        file: 'review-15-cardinality-and-countability',
+        group: '期末精华笔记（Final Review Notes）',
+      },
+      {
         text: '00 总纲',
         file: 'final-00-overview',
         group: '期末题型大全（Final Question Types）',
