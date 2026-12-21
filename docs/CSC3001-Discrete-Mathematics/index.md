@@ -28,11 +28,12 @@
 | [LN8 图论初步](/CSC3001-Discrete-Mathematics/ln8-introduction-to-graphs) | Introduction to Graphs | LN8（共 79 页） |
 | [LN9 图匹配](/CSC3001-Discrete-Mathematics/ln9-graph-matching) | Graph Matching | LN9（共 72 页） |
 | [LN10 图着色](/CSC3001-Discrete-Mathematics/ln10-graph-coloring) | Graph Coloring | LN10（共 75 页） |
+| [LN11 组合证明](/CSC3001-Discrete-Mathematics/ln11-combinatorial-proofs) | Combinatorial Proofs | LN11（共 50 页） |
 | [LN12 映射计数](/CSC3001-Discrete-Mathematics/ln12-counting-by-mapping) | Counting by Mapping | LN12（共 70 页） |
 | [LN13 基数](/CSC3001-Discrete-Mathematics/ln13-cardinality) | Cardinality | LN13（共 11 页） |
 
 ::: tip 阅读顺序建议
-LN0 是课程导览；LN1–LN2.2 是「逻辑与集合」一段（命题逻辑 → 一阶逻辑，附一篇 LN2.2 的勘误与补漏）；LN3 起进入证明方法，LN4.1–LN4.2 讲数学归纳法（含强归纳、良序原理与不变量法）；LN5 把归纳的同一套动作搬到「递归」上——先用它建立递推式（Fibonacci、Hanoi、归并排序、Catalan），再用生成函数与特征方程把递推式解成闭式；LN6 用一个具体问题（怎么算 gcd）把前面几件工具一次用满——欧几里得算法是递归，spc 存在与唯一分解用良序原理，水壶问题的不可能性用不变量法，最后落到算术基本定理。LN7 从 LN6 留下的商余定理进入模算术：同余类、逆元、费马与威尔逊、韩信点兵与中国剩余定理，并用十五数码把「不变量法」再用一次；LN8 转向图论：七桥问题、度与握手引理、同构、树、欧拉回路，证明套路仍是「取极值再矛盾」。按这个顺序读最顺。再往后，LN9–LN10 接着图论讲匹配与着色；LN12 转向映射计数；LN13 把“有多少”的问题推到无穷集合。
+LN0 是课程导览；LN1–LN2.2 是「逻辑与集合」一段（命题逻辑 → 一阶逻辑，附一篇 LN2.2 的勘误与补漏）；LN3 起进入证明方法，LN4.1–LN4.2 讲数学归纳法（含强归纳、良序原理与不变量法）；LN5 把归纳的同一套动作搬到「递归」上——先用它建立递推式（Fibonacci、Hanoi、归并排序、Catalan），再用生成函数与特征方程把递推式解成闭式；LN6 用一个具体问题（怎么算 gcd）把前面几件工具一次用满——欧几里得算法是递归，spc 存在与唯一分解用良序原理，水壶问题的不可能性用不变量法，最后落到算术基本定理。LN7 从 LN6 留下的商余定理进入模算术：同余类、逆元、费马与威尔逊、韩信点兵与中国剩余定理，并用十五数码把「不变量法」再用一次；LN8 转向图论：七桥问题、度与握手引理、同构、树、欧拉回路，证明套路仍是「取极值再矛盾」。按这个顺序读最顺。再往后，LN9–LN10 接着图论讲匹配与着色；LN11 回到计数，用二项式定理、容斥原理和鸽巢原理练「一物两数」的证明；LN12 转向映射计数；LN13 把“有多少”的问题推到无穷集合。
 :::
 
 ## 期末题型大全

@@ -97,6 +97,10 @@ export const courses: CourseEntry[] = [
         file: 'ln10-graph-coloring',
       },
       {
+        text: 'LN11 组合证明（Combinatorial Proofs）',
+        file: 'ln11-combinatorial-proofs',
+      },
+      {
         text: 'LN12 映射计数（Counting by Mapping）',
         file: 'ln12-counting-by-mapping',
       },
