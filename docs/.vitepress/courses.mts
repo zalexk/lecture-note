@@ -273,6 +273,11 @@ export const courses: CourseEntry[] = [
         file: 'final-99-cheatsheet',
         group: '期末题型大全（Final Question Types）',
       },
+      {
+        text: '考前概要：结论与公式（LN0–LN13）',
+        file: 'exam-brief',
+        group: '考前概要（Exam Brief）',
+      },
     ],
   },
   {
