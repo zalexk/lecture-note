@@ -679,6 +679,10 @@ export const courses: CourseEntry[] = [
         text: 'Ch15 汇率、国际贸易与资本流动（Exchange Rates, International Trade, and Capital Flows）',
         file: 'ch15-exchange-rates-international-trade-and-capital-flows',
       },
+      {
+        text: 'Ch4–Ch15 期末精简复习（Exam Revision）',
+        file: 'ch4-ch15-exam-revision',
+      },
     ],
   },
   {

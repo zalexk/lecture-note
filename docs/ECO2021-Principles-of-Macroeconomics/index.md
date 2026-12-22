@@ -25,6 +25,7 @@
 | [Ch13 凯恩斯模型的总需求与总供给](/ECO2021-Principles-of-Macroeconomics/ch13-keynesian-model-ad-as) | The Keynesian Model of AD-AS | Chapter 13（共 57 页）+ 课堂手写批注 24 页 |
 | [Ch14 宏观经济政策](/ECO2021-Principles-of-Macroeconomics/ch14-macroeconomic-policy) | Macroeconomic Policy | Chapter 14（共 37 页）+ 课堂手写批注 5 页 |
 | [Ch15 汇率、国际贸易与资本流动](/ECO2021-Principles-of-Macroeconomics/ch15-exchange-rates-international-trade-and-capital-flows) | Exchange Rates, International Trade, and Capital Flows | Chapter 15（共 93 页）+ 课堂手写批注约 100 条 |
+| [Ch4–Ch15 期末精简复习](/ECO2021-Principles-of-Macroeconomics/ch4-ch15-exam-revision) | Condensed Exam Revision | 整合 Ch4–Ch15 课件；只保留概念、机制、公式与结论，不含案例与练习 |
 
 ::: tip 阅读顺序建议
 每篇笔记开头都有一节「本讲地图」，用一张表标出各小节与课件页码的对应关系。迷路时回到那张表最快。
