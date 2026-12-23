@@ -86,3 +86,27 @@ Ch7–Ch9 是同一条链的三级台阶：Ch7 先造出能记住一位的元件
 
 全书标出 12 处官方答案勘误（例如 F2026 Q4 的 hold 检查把 $t_{cd}$ 写成了 $t_{pd}$），都在各章 `> **勘误**` 引用块里并附 Python 复算；照抄官方答案之前先看一眼。
 :::
+
+## 精华笔记
+
+把 11 章 Lecture 课件（481 页）压成 11 篇「精华笔记」：只留概念、机制、公式与判断标准。每章固定六块——公式卡、答题三步、练习（带解析）、易错点、术语对照、与其他章的联系。完整讲解与考题见[本课程笔记](#本课程笔记)，题型见[期中题型大全](#期中题型大全)与[期末题型大全](#期末题型大全)。
+
+| 篇 | 主题 |
+| --- | --- |
+| [00 总览](/ECE2050-Digital-Logic-and-Systems/essence-00-overview) | 课程地图、章间联系、三条复习路线 |
+| [01 数字系统与逻辑导论](/ECE2050-Digital-Logic-and-Systems/essence-01-introduction) | 数字/模拟、抽象层次、三个 Y、基本门与组合/时序 |
+| [02 数制系统](/ECE2050-Digital-Logic-and-Systems/essence-02-number-systems) | 位置加权、进制转换、原码/反码/补码、乘除、IEEE 754 |
+| [03 逻辑门与电特性](/ECE2050-Digital-Logic-and-Systems/essence-03-logic-gates) | 门符号与真值表、逻辑电平、噪声容限、DC 传输特性 |
+| [04 布尔代数与逻辑化简](/ECE2050-Digital-Logic-and-Systems/essence-04-boolean-algebra) | 公理与定理、DeMorgan、对偶、SOP/POS、最小项/最大项、K-map |
+| [05 组合逻辑设计](/ECE2050-Digital-Logic-and-Systems/essence-05-combinational-design) | 设计流程、AND-OR/AOI、XOR 与奇偶、优先级电路 |
+| [06 组合逻辑基本构件](/ECE2050-Digital-Logic-and-Systems/essence-06-building-blocks) | 半/全加器、74HC283、RCA/CLA、比较器、译码器、编码器、MUX |
+| [07 时序逻辑设计](/ECE2050-Digital-Logic-and-Systems/essence-07-sequential-design) | 锁存器与主从、边沿触发器、D/JK/T、setup/hold 与延迟 |
+| [08 移位寄存器](/ECE2050-Digital-Logic-and-Systems/essence-08-shift-registers) | SISO/SIPO/PISO/PIPO、74HC194、环形/约翰逊计数器 |
+| [09 有限状态机](/ECE2050-Digital-Logic-and-Systems/essence-09-fsm) | Mealy/Moore、状态图与状态表、状态编码、设计步骤 |
+| [10 计数器](/ECE2050-Digital-Logic-and-Systems/essence-10-counters) | 异步/同步、模 N、可逆、级联、分频与数字钟 |
+| [11 存储器与逻辑阵列](/ECE2050-Digital-Logic-and-Systems/essence-11-memory-arrays) | RAM/ROM、存储阵列译码、ROM 点阵、PLA/PAL、FPGA |
+| [99 考前速查](/ECE2050-Digital-Logic-and-Systems/essence-99-cheatsheet) | 公式卡、必记判断与考前 10 分钟 |
+
+::: tip 精华笔记与题型大全怎么配合
+先读一章精华笔记建立框架，再打开对应的[期末题型大全](/ECE2050-Digital-Logic-and-Systems/final-00-overview)章节练习具体题型；考前一晚用本页的[99 考前速查](/ECE2050-Digital-Logic-and-Systems/essence-99-cheatsheet)过一遍公式与易错点。
+:::
