@@ -27,6 +27,7 @@
 | [Ch15 汇率、国际贸易与资本流动](/ECO2021-Principles-of-Macroeconomics/ch15-exchange-rates-international-trade-and-capital-flows) | Exchange Rates, International Trade, and Capital Flows | Chapter 15（共 93 页）+ 课堂手写批注约 100 条 |
 | [Ch4–Ch15 期末精简复习](/ECO2021-Principles-of-Macroeconomics/ch4-ch15-exam-revision) | Condensed Exam Revision | 整合 Ch4–Ch15 课件；只保留概念、机制、公式与结论，不含案例与练习 |
 | [Ch4–Ch15 中英对照复习](/ECO2021-Principles-of-Macroeconomics/ch4-ch15-exam-revision-bilingual) | Bilingual Exam Revision | 英文精简版逐段附中文译文；公式、提示框与表格均保留英文和中文 |
+| [Ch4–Ch15 期末公式总表](/ECO2021-Principles-of-Macroeconomics/ch4-ch15-exam-formula-sheet) | Exam Formula Sheet | 按章汇总定义式、核算恒等式、行为方程、均衡条件与常用推导；附考前速查表和作者补充模型 |
 
 ::: tip 阅读顺序建议
 每篇笔记开头都有一节「本讲地图」，用一张表标出各小节与课件页码的对应关系。迷路时回到那张表最快。

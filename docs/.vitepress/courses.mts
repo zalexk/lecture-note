@@ -687,6 +687,10 @@ export const courses: CourseEntry[] = [
         text: 'Ch4–Ch15 中英对照复习（Bilingual）',
         file: 'ch4-ch15-exam-revision-bilingual',
       },
+      {
+        text: 'Ch4–Ch15 期末公式总表（Exam Formula Sheet）',
+        file: 'ch4-ch15-exam-formula-sheet',
+      },
     ],
   },
   {
