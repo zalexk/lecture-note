@@ -636,6 +636,7 @@ export const courses: CourseEntry[] = [
       { text: '10 计数器', file: 'essence-10-counters', group: '精华笔记（Essential Notes）' },
       { text: '11 存储器与逻辑阵列', file: 'essence-11-memory-arrays', group: '精华笔记（Essential Notes）' },
       { text: '99 考前速查', file: 'essence-99-cheatsheet', group: '精华笔记（Essential Notes）' },
+      { text: 'ECE2050 概念精要笔记', file: 'concept-essentials', group: '概念精要笔记（Concept Essentials）' },
     ],
   },
   {
